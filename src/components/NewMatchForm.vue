@@ -703,6 +703,18 @@ export default {
             this.isLoading = false;
             return;
           }
+          if (this.IsServerInUseResponse(serverRes)) {
+            this.response = this.$t("CreateMatch.ServerInUse");
+            this.newMatchId = null;
+            this.responseSheet = true;
+            this.isLoading = false;
+            // Back to the server choice, with an up to date list.
+            this.step = 1;
+            this.selectedServer = -1;
+            const servers = await this.GetAllAvailableServers();
+            this.servers = Array.isArray(servers) ? servers : [];
+            return;
+          }
           if (serverRes.id != null)
             this.response = this.$t("CreateMatch.MessageRegisterSuccess");
           else this.response = serverRes.message;

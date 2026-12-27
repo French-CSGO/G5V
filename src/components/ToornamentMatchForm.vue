@@ -62,7 +62,7 @@
               <v-col cols="12">
                 <v-select
                   v-model="selectedServer"
-                  :items="prefill.available_servers || []"
+                  :items="refreshedServers || prefill.available_servers || []"
                   item-text="display_name"
                   item-value="id"
                   :label="$t('CreateMatch.ServerLabel')"
@@ -205,6 +205,8 @@ export default {
         cvars: [],
       },
       isLoading: false,
+      // Replaces the servers of the prefill once one of them turned out to be taken.
+      refreshedServers: null,
       snackbar: false,
       snackbarMessage: "",
       snackbarColor: "success",
@@ -230,6 +232,7 @@ export default {
       if (val) this.reset();
     },
     prefill(val) {
+      this.refreshedServers = null;
       if (val && val.max_maps) {
         this.formData.maps_to_win = val.max_maps;
       }
@@ -245,6 +248,7 @@ export default {
     reset() {
       this.step = 1;
       this.isLoading = false;
+      this.refreshedServers = null;
       if (this.prefill.max_maps)
         this.formData.maps_to_win = this.prefill.max_maps;
       if (this.prefill.season_cvars)
@@ -344,6 +348,15 @@ export default {
           this.$emit("match-created", res.id);
           this.close();
           this.$router.push({ name: "Match", params: { id: res.id } });
+        } else if (this.IsServerInUseResponse(res)) {
+          this.snackbarMessage = this.$t("CreateMatch.ServerInUse");
+          this.snackbarColor = "error";
+          this.snackbar = true;
+          // Back to the server choice, with an up to date list.
+          this.step = 1;
+          this.selectedServer = null;
+          const servers = await this.GetAllAvailableServers();
+          this.refreshedServers = Array.isArray(servers) ? servers : [];
         } else {
           this.snackbarMessage =
             res?.message || this.$t("Toornament.CreateError");

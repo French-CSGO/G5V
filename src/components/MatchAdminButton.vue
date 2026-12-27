@@ -803,7 +803,13 @@ export default {
           this.matchInfo.id,
           backupObject,
         );
-        this.response = serverRes.message;
+        if (this.IsServerInUseResponse(serverRes)) {
+          this.response = this.$t("CreateMatch.ServerInUse");
+          // Reopen the server choice with an up to date list.
+          const servers = await this.GetAllAvailableServers();
+          this.servers = Array.isArray(servers) ? servers : [];
+          this.serverChangeDialog = true;
+        } else this.response = serverRes.message;
         this.isLoading = false;
         this.responseSheet = true;
       }

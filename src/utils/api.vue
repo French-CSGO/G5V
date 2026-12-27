@@ -503,6 +503,10 @@ export default {
       }
       return message;
     },
+    // True when the API refused a server because another match took it first.
+    IsServerInUseResponse(res) {
+      return res?.code === "SERVER_IN_USE";
+    },
     async InsertMatch(matchInfo) {
       let res;
       let message;

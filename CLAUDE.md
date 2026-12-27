@@ -11,7 +11,7 @@ Interface web du panel MatchZy — communique avec G5API en backend.
 - **UI** : Vuetify 2.6.10 (Material Design, thème dark esports)
 - **HTTP** : Axios 0.26.0 (avec credentials)
 - **Temps réel** : VueSSE 2.5.2 (Server-Sent Events)
-- **i18n** : Vue i18n 8.22.1 (EN, FR, JP)
+- **i18n** : Vue i18n 8.22.1 (EN, FR, JP, RU)
 - **Build** : Vue CLI 5 + Babel + ESLint + Prettier
 - **PWA** : service worker enregistré
 
@@ -38,7 +38,7 @@ src/
   store/index.js               # Vuex (minimal, peu utilisé)
   plugins/vuetify.js           # Thème Vuetify (dark, orange #e8523a)
   utils/api.vue                # FICHIER CENTRAL : mixin ~1700 lignes avec 100+ méthodes API
-  translations/translations.json  # Clés i18n (EN, FR, JP)
+  translations/translations.json  # Clés i18n (EN, FR, JP, RU)
   components/                  # Composants réutilisables (~25)
     Navbar.vue                  # Sidebar avec menu role-based (user, admin, super-admin)
     MatchCard.vue               # Carte d'affichage d'un match
@@ -102,7 +102,7 @@ Si `api.vue` définit une méthode avec l'un de ces noms → comportement cassé
 
 ## Thème
 
-- Mode dark par défaut (`dark: true` dans Vuetify)
+- Clair, sombre ou comme l'appareil : toujours passer par `applyTheme()` de `src/utils/theme.js`, enregistré avec le compte
 - Couleur primaire : `#e8523a` (orange)
 - Fond général : `#0b0d12`
 - Overrides CSS dans `App.vue`
@@ -110,9 +110,9 @@ Si `api.vue` définit une méthode avec l'un de ces noms → comportement cassé
 ## i18n
 
 - Fichier source : `src/translations/translations.json`
-- Langues : `en`, `fr`, `jp`
+- Langues : `en`, `fr`, `jp`, `ru`
 - Changement de langue via `ChangeLanguage()` (persist en localStorage)
-- Toute nouvelle chaîne UI doit être ajoutée dans les 3 langues
+- Toute nouvelle chaîne UI doit être ajoutée dans les 4 langues
 
 ## Règles de développement
 

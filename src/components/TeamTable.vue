@@ -215,6 +215,11 @@
                       </div>
                     </v-col>
                   </v-row>
+                  <TeamSpeakChannelFields
+                    v-if="dialog && teamInfo.id > 0 && IsAnyAdmin(user)"
+                    ref="teamSpeak"
+                    :team-id="Number(teamInfo.id)"
+                  />
                 </v-form>
               </v-container>
             </v-card-text>
@@ -335,6 +340,8 @@
 </template>
 
 <script>
+import TeamSpeakChannelFields from "./TeamSpeakChannelFields";
+
 const dataURItoBlob = (dataURI) => {
   const bytes =
     dataURI.split(",")[0].indexOf("base64") >= 0
@@ -385,6 +392,7 @@ const file2Base64 = (file) => {
   });
 };
 export default {
+  components: { TeamSpeakChannelFields },
   props: {
     user: Object,
     newTeam: Boolean,
@@ -584,6 +592,8 @@ export default {
     async saveTeamInfo() {
       if (this.$refs.teamForm.validate()) {
         if (this.teamInfo.id > 0) {
+          const teamSpeak = this.$refs.teamSpeak;
+          if (teamSpeak && !(await teamSpeak.save())) return;
           let updatedTeam = [
             {
               id: this.teamInfo.id,

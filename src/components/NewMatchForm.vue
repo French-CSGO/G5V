@@ -35,6 +35,7 @@
             <v-btn color="primary" @click="newDialog = true">
               {{ $t("misc.Create") }} {{ $t("CreateMatch.ServerSelect") }}
             </v-btn>
+            <DathostRentButton class="mt-4" @server-ready="useDathostServer" />
           </v-col>
         </v-window-item>
 
@@ -418,6 +419,7 @@
 </template>
 
 <script>
+import DathostRentButton from "./DathostRentButton";
 import ServerDialog from "./ServerDialog";
 export default {
   props: {
@@ -425,6 +427,7 @@ export default {
   },
   name: "CreateMatch",
   components: {
+    DathostRentButton,
     ServerDialog,
   },
   data: () => ({
@@ -653,6 +656,11 @@ export default {
     this.MapList = await this.GetUserEnabledMapList(this.user.id);
   },
   methods: {
+    async useDathostServer(id) {
+      const servers = await this.GetAllAvailableServers();
+      if (Array.isArray(servers)) this.servers = servers;
+      this.selectedServer = id;
+    },
     async ReloadServers() {
       this.servers = await this.GetAllAvailableServers();
       let arrIndex = this.servers

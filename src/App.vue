@@ -4,13 +4,14 @@
     <v-main>
       <router-view :key="$route.path" />
     </v-main>
-    <Footer v-if="!$route.meta.hideChrome" />
+    <Footer v-if="!$route.meta.hideChrome" :user="user" />
   </v-app>
 </template>
 
 <script>
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { applyTheme, savedTheme } from "@/utils/theme";
 export default {
   name: "App",
   data() {
@@ -31,8 +32,12 @@ export default {
     Navbar,
     Footer,
   },
+  created() {
+    applyTheme(this.$vuetify, savedTheme());
+  },
   async mounted() {
     this.user = await this.IsLoggedIn();
+    if (this.user.theme) applyTheme(this.$vuetify, this.user.theme);
   },
 };
 </script>

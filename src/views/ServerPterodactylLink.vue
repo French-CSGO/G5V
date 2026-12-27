@@ -34,10 +34,10 @@
         >
           <template v-slot:item.pterodactyl_id="{ item }">
             <v-select
-              v-model="item.pterodactyl_id"
+              v-model="item.link"
               :items="pteroOptions"
               item-text="label"
-              item-value="identifier"
+              item-value="key"
               clearable
               dense
               hide-details
@@ -53,9 +53,9 @@
                 >
                   {{ opt.status }}
                 </v-chip>
-                <span class="ml-2 caption grey--text">{{
-                  opt.identifier
-                }}</span>
+                <span class="ml-2 caption grey--text">
+                  {{ opt.panel_name }} · {{ opt.identifier }}
+                </span>
               </template>
               <template v-slot:selection="{ item: opt }">
                 <span>{{ opt.name }}</span>
@@ -104,7 +104,8 @@ export default {
     pteroOptions() {
       return this.pteroServers.map((s) => ({
         ...s,
-        label: `${s.name} (${s.identifier})`,
+        key: `${s.panel_id}:${s.identifier}`,
+        label: `${s.name} (${s.panel_name}, ${s.identifier})`,
       }));
     },
   },
@@ -114,11 +115,26 @@ export default {
       this.GetAllServers(),
       this.GetPterodactylServers(),
     ]);
-    this.servers = Array.isArray(servers) ? servers.map((s) => ({ ...s })) : [];
-    this.pteroServers = Array.isArray(ptero) ? ptero : [];
+    if (Array.isArray(ptero)) this.pteroServers = ptero;
+    else this.error = ptero;
+    this.servers = Array.isArray(servers)
+      ? servers.map((s) => ({
+          ...s,
+          link: this.linkOf(s),
+          savedLink: this.linkOf(s),
+        }))
+      : [];
     this.loading = false;
   },
   methods: {
+    linkOf(server) {
+      if (!server.pterodactyl_id) return null;
+      const panel =
+        server.pterodactyl_panel_id ??
+        this.pteroServers.find((s) => s.identifier === server.pterodactyl_id)
+          ?.panel_id;
+      return `${panel}:${server.pterodactyl_id}`;
+    },
     async saveAll() {
       this.saving = true;
       this.error = "";
@@ -126,14 +142,21 @@ export default {
       let updated = 0;
       let failed = 0;
 
+      // Only what was changed: a panel that does not answer has no choice to show.
       for (const server of this.servers) {
+        const link = server.link || null;
+        if (link === server.savedLink) continue;
+        const [panelId, identifier] = link ? link.split(":") : [null, null];
         try {
-          await this.UpdateServer([
+          const res = await this.CallPanelApi("put", "/servers", [
             {
               server_id: server.id,
-              pterodactyl_id: server.pterodactyl_id || null,
+              pterodactyl_id: identifier,
+              pterodactyl_panel_id: panelId && Number(panelId),
             },
           ]);
+          if (!res.ok) throw new Error(res.message);
+          server.savedLink = link;
           updated++;
         } catch {
           failed++;

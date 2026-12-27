@@ -35,6 +35,20 @@
         </v-chip>
       </v-card-subtitle>
     </v-container>
+    <v-container v-if="user.id > 0 && retrievedUser.id == user.id">
+      <v-card-title class="headline">{{ $t("Theme.Title") }}</v-card-title>
+      <v-radio-group v-model="theme" row @change="saveTheme">
+        <v-radio
+          v-for="name in themes"
+          :key="name"
+          :value="name"
+          :label="$t(`Theme.${name}`)"
+        />
+      </v-radio-group>
+      <v-alert v-if="themeError" type="error" dense text>
+        {{ $t("Theme.Error") }}
+      </v-alert>
+    </v-container>
     <v-container v-if="retrievedUser.api_key != undefined">
       <v-card-title class="headline">
         {{ $t("User.API") }}
@@ -135,6 +149,7 @@ import MatchesTable from "@/components/MatchesTableNoLimits";
 import PlayerStats from "@/components/PlayerStatInfo";
 import MapList from "@/components/NewMap";
 import PasswordResetDialog from "@/components/PasswordResetDialog";
+import { applyTheme, savedTheme, THEMES } from "@/utils/theme";
 
 export default {
   name: "User",
@@ -167,6 +182,9 @@ export default {
         large_image: "",
       }, // should be object from JSON response
       userStats: [],
+      themes: THEMES,
+      theme: savedTheme(),
+      themeError: false,
       showAPI: false,
       showChallongeAPI: false,
       apiResetLoading: false,
@@ -177,6 +195,7 @@ export default {
   },
   async created() {
     this.user = await this.IsLoggedIn();
+    if (this.user.theme) this.theme = this.user.theme;
     if (this.$route.params.id == undefined) this.retrievedUser = this.user;
     else this.retrievedUser = await this.GetUserData(this.$route.params.id);
 
@@ -191,6 +210,13 @@ export default {
     if (typeof this.userStats == "string") this.userStats = [];
   },
   methods: {
+    async saveTheme() {
+      applyTheme(this.$vuetify, this.theme);
+      const res = await this.CallPanelApi("put", "/users/preferences", {
+        theme: this.theme,
+      });
+      this.themeError = !res.ok;
+    },
     async resetApiKey() {
       this.apiResetLoading = true;
       let renewKey = [

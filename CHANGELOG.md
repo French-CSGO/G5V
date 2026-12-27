@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Features
+- **Pauses** : type de pause, équipe et chrono sur la page du match et dans les listes, avec les pauses tactiques utilisées par chaque équipe (MatchZy 0.9.4)
+- **Veto** : choix de qui décide de l'ordre du veto en jeu (pierre-feuille-ciseaux par défaut, équipe 1 ou équipe 2), à la création du match et dans les réglages de saison (MatchZy 0.9.4)
+- **Listes** : filtre « En direct » et recherche sur les matchs ; recherche sur les saisons, les serveurs et les classements
+
 ### Fixes
 - **Serveurs** : si le serveur choisi vient d'être pris par un autre match, un message clair s'affiche, la liste des serveurs est rechargée et l'utilisateur revient au choix du serveur (création de match, Challonge, Toornament, changement de serveur)
 - **Challonge** : la création en lot affiche la raison de chaque match non créé

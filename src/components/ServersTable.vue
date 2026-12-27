@@ -5,6 +5,7 @@
       class="elevation-1"
       :loading="isLoading"
       :loading-text="$t('misc.LoadText')"
+      :search="search"
       :headers="selectedHeaders"
       :items="servers"
       :sort-by="['id']"
@@ -14,6 +15,7 @@
         <v-toolbar flat>
           {{ $t("MyServers.Title") }}
           <v-spacer />
+          <TableSearch v-model="search" class="mr-4" />
           <v-btn
             color="secondary"
             @click="allServers = !allServers"
@@ -141,6 +143,7 @@
 
 <script>
 import ServerDialog from "./ServerDialog";
+import TableSearch from "./TableSearch";
 export default {
   props: {
     user: Object,
@@ -148,11 +151,13 @@ export default {
   name: "ServersTable",
   components: {
     ServerDialog,
+    TableSearch,
   },
   data() {
     return {
       //selectedHeaders: [],
       servers: [],
+      search: "",
       isLoading: true,
       deleteDialog: false,
       response: "",

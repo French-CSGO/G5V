@@ -67,6 +67,16 @@
       {{ matchInfo.team1_score }} {{ matchInfo.symbol }}
       {{ matchInfo.team2_score }}
     </div>
+    <v-row v-if="livePauses[match_id]" justify="center" class="my-1">
+      <v-col cols="12" md="8" lg="6" class="text-center py-1">
+        <PauseBadge
+          large
+          :pause="livePauses[match_id]"
+          :team1="matchInfo.team1_name"
+          :team2="matchInfo.team2_name"
+        />
+      </v-col>
+    </v-row>
     <div class="start-date text-subtitle-2" align="center">
       {{ $t("Match.StartTime") }} {{ matchInfo.start_time }}
     </div>
@@ -173,10 +183,14 @@
 
 <script>
 import AdminButton from "./MatchAdminButton";
+import PauseBadge from "./PauseBadge";
+import livePauses from "@/utils/livePauses";
 export default {
   components: {
     AdminButton,
+    PauseBadge,
   },
+  mixins: [livePauses],
   props: {
     match_id: Number,
     user: Object,
@@ -235,6 +249,13 @@ export default {
     };
   },
   computed: {
+    hasLiveMatch() {
+      return (
+        this.matchInfo.id !== -1 &&
+        this.matchInfo.end_time == null &&
+        !this.matchInfo.cancelled
+      );
+    },
     showConnectedPlayers() {
       return (
         this.IsAnyAdmin(this.user) &&

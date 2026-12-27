@@ -215,6 +215,7 @@ export default {
         "maps_to_win",
         "wingman",
         "skip_veto",
+        "veto_first",
         "map_pool",
         "side_type",
         "spectators",
@@ -233,7 +234,7 @@ export default {
           start_time: new Date().toISOString().slice(0, 19).replace("T", " "),
           max_maps: this.globalFormat,
           skip_veto: sc.skip_veto != null ? !!parseInt(sc.skip_veto) : false,
-          veto_first: "team1",
+          veto_first: sc.veto_first || "random",
           side_type: sc.side_type || "standard",
           veto_mappool: sc.map_pool || null,
           map_sides: sc.map_sides

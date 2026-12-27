@@ -91,6 +91,9 @@
       "OtherConnectedPlayers": "Other connected players"
     },
     "CreateMatch": {
+      "VetoChoice": "Who chooses the veto order",
+      "VetoChoiceHint": "In game, the captain of this team decides whether to start the veto (.vetostart) or let the other team start (.vetoswap). With rock-paper-scissors, the winning captain decides.",
+      "VetoChoiceRps": "Rock-paper-scissors",
       "FormServer": "Select a Server",
       "ServerInUse": "This server has just been taken by another match. Please select a different server.",
       "FormSeason": "Select a Season",
@@ -215,7 +218,17 @@
       "ImportTeams": "Import Teams?",
       "ImportError": "Error importing season. Please ensure the Challonge URL is correct."
     },
+    "Pause": {
+      "Tactical": "Tactical timeout",
+      "Technical": "Technical pause",
+      "Admin": "Admin pause",
+      "Backup": "Paused (round restored)",
+      "Since": "for {time}",
+      "TacticalTimeouts": "Tactical timeouts used",
+      "Overtime": "overtime"
+    },
     "Matches": {
+      "LiveOnly": "Live only",
       "YourMatches": "Your matches",
       "AllMatches": "All matches",
       "MatchID": "Match ID",
@@ -794,6 +807,9 @@
       "OtherConnectedPlayers": "Autres joueurs connectés"
     },
     "CreateMatch": {
+      "VetoChoice": "Qui choisit l'ordre du veto",
+      "VetoChoiceHint": "En jeu, le capitaine de cette équipe décide de commencer le veto (.vetostart) ou de laisser l'autre équipe commencer (.vetoswap). Avec pierre-feuille-ciseaux, c'est le capitaine gagnant qui décide.",
+      "VetoChoiceRps": "Pierre-feuille-ciseaux",
       "FormServer": "Selectionner un serveur",
       "ServerInUse": "Ce serveur vient d'être pris par un autre match. Veuillez en sélectionner un autre.",
       "FormSeason": "Selectionner une saison",
@@ -918,7 +934,17 @@
       "ImportTeams": "Importer les équipes ?",
       "ImportError": "Erreur durant l'import de la saison. Assurez-vous que l'URL Challonge est correcte."
     },
+    "Pause": {
+      "Tactical": "Pause tactique",
+      "Technical": "Pause technique",
+      "Admin": "Pause admin",
+      "Backup": "En pause (round restauré)",
+      "Since": "depuis {time}",
+      "TacticalTimeouts": "Pauses tactiques utilisées",
+      "Overtime": "prolongation"
+    },
     "Matches": {
+      "LiveOnly": "En direct",
       "YourMatches": "Vos matchs",
       "AllMatches": "Tous les matchs",
       "MatchID": "Match ID",
@@ -1497,6 +1523,9 @@
       "OtherConnectedPlayers": "その他の接続中プレイヤー"
     },
     "CreateMatch": {
+      "VetoChoice": "Vetoの順番を選ぶチーム",
+      "VetoChoiceHint": "ゲーム内で、このチームのキャプテンがVetoを先に始めるか（.vetostart）、相手チームに譲るか（.vetoswap）を決めます。じゃんけんの場合は勝ったキャプテンが決めます。",
+      "VetoChoiceRps": "じゃんけん",
       "FormServer": "サーバー",
       "ServerInUse": "このサーバーは別のマッチで使用されています。別のサーバーを選択してください。",
       "FormSeason": "季節を選ぶ",
@@ -1617,7 +1646,17 @@
       "ImportTeams": "輸入チーム？",
       "ImportError": "シーズンのインポートにエラーが発生しました。ChallongeのURLが正しいかどうか確認してください。"
     },
+    "Pause": {
+      "Tactical": "タクティカルタイムアウト",
+      "Technical": "テクニカルポーズ",
+      "Admin": "管理者によるポーズ",
+      "Backup": "ポーズ中（ラウンド復元）",
+      "Since": "経過 {time}",
+      "TacticalTimeouts": "使用済みタイムアウト",
+      "Overtime": "オーバータイム"
+    },
     "Matches": {
+      "LiveOnly": "ライブのみ",
       "YourMatches": "あなたのマッチ",
       "AllMatches": "すべてのマッチ",
       "MatchID": "マッチID",

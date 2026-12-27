@@ -240,7 +240,7 @@
       "SeasonDeleted": "Season deleted successfully!",
       "DeleteConfirmation": "Are you sure you wish to remove this season?",
       "DeleteExplain": "This will remove all match associations to the season.",
-      "ImportSeason": "Import",
+      "ImportSeason": "Import from Challonge",
       "Import": "Import From Challonge",
       "ImportExplanation": "Tournament ID (e.g. 10230) or URL (e.g. 'single_elim' for challonge.com/single_elim). If assigned to a subdomain, URL format must be :subdomain-:tournament_url (e.g. 'test-mytourney' for test.challonge.com/mytourney)",
       "ImportUrl": "Challonge URL",
@@ -473,10 +473,6 @@
       "MatchesTitle": "Toornament Matches",
       "ScheduleTitle": "Schedule Matches",
       "FilterTeam": "Filter by Team",
-      "FilterStatus": "Filter by Status",
-      "StatusPending": "Pending",
-      "StatusRunning": "Running",
-      "StatusCompleted": "Completed",
       "FilterStage": "Filter by Stage",
       "FilterCreatable": "Show creatable only",
       "ColTeam1": "Team 1",
@@ -507,7 +503,16 @@
       "FilterGroup": "Filter by Group",
       "MatchCreated": "G5 Match",
       "Matches": "matches",
-      "NoMatches": "No matches found."
+      "NoMatches": "No matches found.",
+      "Tab_launch": "To launch",
+      "Tab_live": "In progress",
+      "Tab_done": "Finished",
+      "Tab_all": "All",
+      "ColScore": "Score",
+      "Refresh": "Refresh",
+      "ShowMaps": "Show the maps",
+      "NoMaps": "No map on Toornament yet.",
+      "UnknownMap": "Unknown map"
     },
     "Queue": {
       "title": "Queue",
@@ -814,6 +819,16 @@
       "Invalid": "A channel ID or the URL of a Discord webhook is expected.",
       "Saved": "Channels saved.",
       "TestSent": "Test message sent."
+    },
+    "ToornamentImport": {
+      "Title": "Import from Toornament",
+      "Tournament": "Tournament",
+      "None": "No Counter-Strike 2 tournament found.",
+      "AllGames": "Show the tournaments of every game",
+      "Imported": "already imported",
+      "ImportedHint": "A season already uses this tournament: importing it again creates another one.",
+      "Link": "Or the ID or URL of a tournament",
+      "LinkHint": "For a tournament that is not in the list."
     }
   },
   "fr": {
@@ -1057,7 +1072,7 @@
       "SeasonDeleted": "Saison supprimée avec succés !",
       "DeleteConfirmation": "Êtes-vous sûr de vouloir supprimer cette saison?",
       "DeleteExplain": "Cela supprimera tous les matchs associés à cette saison.",
-      "ImportSeason": "Importer",
+      "ImportSeason": "Importer depuis Challonge",
       "Import": "Importer depuis Challonge",
       "ImportExplanation": "Tournament ID (e.g. 10230) ou URL (e.g. 'single_elim' for challonge.com/single_elim). Si assigné à un sous-domaine, le format de l'URL doit être :sousdomaine-:tournament_url (e.g. 'test-mytourney' pour test.challonge.com/mytourney)",
       "ImportUrl": "URL Challonge",
@@ -1290,10 +1305,6 @@
       "MatchesTitle": "Matchs Toornament",
       "ScheduleTitle": "Planifier des matchs",
       "FilterTeam": "Filtrer par équipe",
-      "FilterStatus": "Filtrer par statut",
-      "StatusPending": "En attente",
-      "StatusRunning": "En cours",
-      "StatusCompleted": "Terminé",
       "FilterStage": "Filtrer par stage",
       "FilterCreatable": "Afficher uniquement les créables",
       "ColTeam1": "Équipe 1",
@@ -1324,7 +1335,16 @@
       "FilterGroup": "Filtrer par Groupe",
       "MatchCreated": "Match G5",
       "Matches": "matchs",
-      "NoMatches": "Aucun match trouvé."
+      "NoMatches": "Aucun match trouvé.",
+      "Tab_launch": "À lancer",
+      "Tab_live": "En cours",
+      "Tab_done": "Terminés",
+      "Tab_all": "Tous",
+      "ColScore": "Score",
+      "Refresh": "Actualiser",
+      "ShowMaps": "Voir les maps",
+      "NoMaps": "Aucune map sur Toornament pour l'instant.",
+      "UnknownMap": "Map inconnue"
     },
     "Queue": {
       "title": "File d'attente",
@@ -1631,6 +1651,16 @@
       "Invalid": "Il faut l'ID d'un salon ou l'URL d'un webhook Discord.",
       "Saved": "Salons enregistrés.",
       "TestSent": "Message de test envoyé."
+    },
+    "ToornamentImport": {
+      "Title": "Importer depuis Toornament",
+      "Tournament": "Tournoi",
+      "None": "Aucun tournoi Counter-Strike 2 trouvé.",
+      "AllGames": "Afficher les tournois de tous les jeux",
+      "Imported": "déjà importé",
+      "ImportedHint": "Une saison utilise déjà ce tournoi : l'importer à nouveau en crée une autre.",
+      "Link": "Ou l'ID ou l'URL d'un tournoi",
+      "LinkHint": "Pour un tournoi absent de la liste."
     }
   },
   "jp": {
@@ -2107,10 +2137,6 @@
       "MatchesTitle": "Toornamentマッチ",
       "ScheduleTitle": "マッチをスケジュール",
       "FilterTeam": "チームでフィルター",
-      "FilterStatus": "ステータスでフィルター",
-      "StatusPending": "保留中",
-      "StatusRunning": "進行中",
-      "StatusCompleted": "完了",
       "FilterStage": "ステージでフィルター",
       "FilterCreatable": "作成可能のみ",
       "ColTeam1": "チーム1",
@@ -2141,7 +2167,16 @@
       "FilterGroup": "グループでフィルター",
       "MatchCreated": "G5マッチ",
       "Matches": "マッチ",
-      "NoMatches": "マッチが見つかりません。"
+      "NoMatches": "マッチが見つかりません。",
+      "Tab_launch": "開始前",
+      "Tab_live": "進行中",
+      "Tab_done": "終了",
+      "Tab_all": "すべて",
+      "ColScore": "スコア",
+      "Refresh": "更新",
+      "ShowMaps": "マップを表示",
+      "NoMaps": "Toornamentにまだマップがありません。",
+      "UnknownMap": "不明なマップ"
     },
     "Queue": {
       "title": "キュー",
@@ -2448,6 +2483,16 @@
       "Invalid": "チャンネルIDまたはDiscord WebhookのURLを入力してください。",
       "Saved": "チャンネルを保存しました。",
       "TestSent": "テストメッセージを送信しました。"
+    },
+    "ToornamentImport": {
+      "Title": "Toornamentからインポート",
+      "Tournament": "トーナメント",
+      "None": "Counter-Strike 2のトーナメントが見つかりません。",
+      "AllGames": "すべてのゲームのトーナメントを表示",
+      "Imported": "インポート済み",
+      "ImportedHint": "このトーナメントのシーズンは既に存在します。再度インポートすると別のシーズンが作成されます。",
+      "Link": "またはトーナメントのIDかURL",
+      "LinkHint": "一覧にないトーナメントの場合。"
     }
   },
   "ru": {
@@ -2691,7 +2736,7 @@
       "SeasonDeleted": "Сезон успешно удален!",
       "DeleteConfirmation": "Вы уверены, что хотите удалить этот сезон?",
       "DeleteExplain": "Это удалит все связи матчей с сезоном.",
-      "ImportSeason": "Импорт",
+      "ImportSeason": "Импорт из Challonge",
       "Import": "Импортировать из Challonge",
       "ImportExplanation": "ID турнира (например, 10230) или URL (например, 'single_elim' для challonge.com/single_elim). Если назначен поддомен, формат URL должен быть: :subdomain-:tournament_url (например, 'test-mytourney' для test.challonge.com/mytourney)",
       "ImportUrl": "URL Challonge",
@@ -2924,10 +2969,6 @@
       "MatchesTitle": "Матчи Toornament",
       "ScheduleTitle": "Расписание матчей",
       "FilterTeam": "Фильтр по команде",
-      "FilterStatus": "Фильтр по статусу",
-      "StatusPending": "Ожидает",
-      "StatusRunning": "Идёт",
-      "StatusCompleted": "Завершён",
       "FilterStage": "Фильтр по этапу",
       "FilterCreatable": "Только доступные для создания",
       "ColTeam1": "Команда 1",
@@ -2958,7 +2999,16 @@
       "FilterGroup": "Фильтр по группе",
       "MatchCreated": "Матч G5",
       "Matches": "матчей",
-      "NoMatches": "Матчи не найдены."
+      "NoMatches": "Матчи не найдены.",
+      "Tab_launch": "К запуску",
+      "Tab_live": "Идут",
+      "Tab_done": "Завершены",
+      "Tab_all": "Все",
+      "ColScore": "Счёт",
+      "Refresh": "Обновить",
+      "ShowMaps": "Показать карты",
+      "NoMaps": "На Toornament пока нет карт.",
+      "UnknownMap": "Карта неизвестна"
     },
     "Queue": {
       "title": "Очередь",
@@ -3265,6 +3315,16 @@
       "Invalid": "Нужен ID канала или адрес вебхука Discord.",
       "Saved": "Каналы сохранены.",
       "TestSent": "Тестовое сообщение отправлено."
+    },
+    "ToornamentImport": {
+      "Title": "Импорт из Toornament",
+      "Tournament": "Турнир",
+      "None": "Турниры Counter-Strike 2 не найдены.",
+      "AllGames": "Показать турниры по всем играм",
+      "Imported": "уже импортирован",
+      "ImportedHint": "Сезон с этим турниром уже есть: повторный импорт создаст ещё один.",
+      "Link": "Или ID либо URL турнира",
+      "LinkHint": "Для турнира, которого нет в списке."
     }
   }
 }

@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Features
+- **Toornament** : rencontres classées par onglets (à lancer, en cours, terminées), avec le score et le détail de chaque map
+- **Toornament** : import d'une saison en choisissant le tournoi dans une liste (admins), ou avec son URL
 - **TeamSpeak** : serveurs réglés dans les paramètres (onglet TeamSpeak), et salon de chaque équipe dans son formulaire (admins)
 - **Pterodactyl** : plusieurs panels dans les paramètres ; le panel de chaque serveur est indiqué dans les listes
 - **DatHost** : bouton pour louer un serveur à la création d'un match (admins), réglé dans les paramètres
@@ -18,6 +20,7 @@
 - **Listes** : filtre « En direct » et recherche sur les matchs ; recherche sur les saisons, les serveurs et les classements
 
 ### Fixes
+- **Dépendances** : `axios`, `core-js`, `prettier` et 10 dépendances de construction mises à jour
 - **Serveurs** : textes manquants du choix du serveur Pterodactyl ; délier un serveur de son panel est de nouveau enregistré
 - **Serveurs** : si le serveur choisi vient d'être pris par un autre match, un message clair s'affiche, la liste des serveurs est rechargée et l'utilisateur revient au choix du serveur (création de match, Challonge, Toornament, changement de serveur)
 - **Challonge** : la création en lot affiche la raison de chaque match non créé

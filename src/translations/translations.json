@@ -92,6 +92,7 @@
     },
     "CreateMatch": {
       "FormServer": "Select a Server",
+      "ServerInUse": "This server has just been taken by another match. Please select a different server.",
       "FormSeason": "Select a Season",
       "ServerSelect": "Server",
       "FormDetail": "Fill Out Match Details",
@@ -794,6 +795,7 @@
     },
     "CreateMatch": {
       "FormServer": "Selectionner un serveur",
+      "ServerInUse": "Ce serveur vient d'être pris par un autre match. Veuillez en sélectionner un autre.",
       "FormSeason": "Selectionner une saison",
       "ServerSelect": "Serveur",
       "FormDetail": "Remplissez les details du match",
@@ -1496,6 +1498,7 @@
     },
     "CreateMatch": {
       "FormServer": "サーバー",
+      "ServerInUse": "このサーバーは別のマッチで使用されています。別のサーバーを選択してください。",
       "FormSeason": "季節を選ぶ",
       "ServerSelect": "サーバ",
       "FormDetail": "マッチの詳細を記入",

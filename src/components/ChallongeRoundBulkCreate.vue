@@ -95,6 +95,14 @@
           <span v-if="progress.errors.length" class="ml-2 error--text">
             — {{ progress.errors.length }} erreur(s)
           </span>
+          <div
+            v-for="(error, index) in progress.errors"
+            :key="index"
+            class="error--text caption"
+          >
+            {{ error.row.team1_name }} vs {{ error.row.team2_name }} :
+            {{ error.message }}
+          </div>
         </v-alert>
       </v-card-text>
 
@@ -263,8 +271,10 @@ export default {
         if (r.status === "fulfilled" && r.value?.id != null) {
           created.push(r.value.id);
         } else {
-          const msg =
+          let msg =
             r.status === "rejected" ? r.reason?.message : r.value?.message;
+          if (this.IsServerInUseResponse(r.value))
+            msg = this.$t("CreateMatch.ServerInUse");
           this.progress.errors.push({
             row: toCreate[i],
             message: msg || "Erreur inconnue",

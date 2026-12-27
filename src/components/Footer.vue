@@ -61,8 +61,11 @@
   </v-footer>
 </template>
 <script>
+import { applyTheme } from "@/utils/theme";
+
 export default {
   name: "Footer",
+  props: { user: { type: Object, required: true } },
   data() {
     return {
       languages: [
@@ -78,6 +81,10 @@ export default {
           Language: "日本語",
           Code: "jp",
         },
+        {
+          Language: "Русский",
+          Code: "ru",
+        },
       ],
     };
   },
@@ -86,22 +93,16 @@ export default {
       this.ChangeLanguage(command);
       // Bottom bar with timeout.
     },
-    darkMode() {
-      this.$vuetify.theme.dark = !this.$vuetify.theme.dark;
-      localStorage.setItem("theme", this.$vuetify.theme.dark.toString());
+    async darkMode() {
+      const theme = this.$vuetify.theme.dark ? "light" : "dark";
+      applyTheme(this.$vuetify, theme);
+      if (this.user.id > 0)
+        await this.CallPanelApi("put", "/users/preferences", { theme });
     },
   },
   mounted() {
     const language = localStorage.getItem("language");
-    const theme = localStorage.getItem("theme");
     if (language) this.$i18n.locale = language;
-    if (theme) {
-      if (theme == "true") {
-        this.$vuetify.theme.dark = true;
-      } else {
-        this.$vuetify.theme.dark = false;
-      }
-    }
   },
 };
 </script>

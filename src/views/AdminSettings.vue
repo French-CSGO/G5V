@@ -13,7 +13,7 @@
       </v-alert>
 
       <div v-if="!loadingUser && isSuperAdmin">
-        <v-tabs v-model="tab" background-color="primary" dark>
+        <v-tabs v-model="tab" background-color="primary" dark show-arrows>
           <v-tab>Discord</v-tab>
           <v-tab>Twitch</v-tab>
           <v-tab>Pterodactyl</v-tab>
@@ -21,6 +21,8 @@
           <v-tab>Challonge</v-tab>
           <v-tab>VPS Relay</v-tab>
           <v-tab>Demo</v-tab>
+          <v-tab>TeamSpeak</v-tab>
+          <v-tab>DatHost</v-tab>
         </v-tabs>
 
         <!-- DISCORD -->
@@ -112,21 +114,12 @@
             label="Activer Pterodactyl"
           />
           <v-text-field
-            v-model="settings['pterodactyl.url']"
-            label="URL du panel (https://panel.example.com)"
-          />
-          <v-text-field
-            v-model="settings['pterodactyl.apiKey']"
-            label="Client API Key"
-            :type="showTokens ? 'text' : 'password'"
-            :append-icon="showTokens ? 'mdi-eye-off' : 'mdi-eye'"
-            @click:append="showTokens = !showTokens"
-          />
-          <v-text-field
             v-model="settings['pterodactyl.shutdownDelay']"
             label="Délai d'arrêt (s)"
             type="number"
           />
+          <v-divider class="my-4" />
+          <ConnectionsManager kind="panels" />
         </v-card>
 
         <!-- TOORNAMENT -->
@@ -292,7 +285,60 @@
           </div>
         </v-card>
 
-        <v-card-actions v-if="tab !== 6" class="pa-4">
+        <!-- TEAMSPEAK -->
+        <v-card v-if="tab === 7" flat class="pa-4">
+          <p>{{ $t("Connections.teamspeakInfo") }}</p>
+          <ConnectionsManager kind="teamspeak" />
+        </v-card>
+
+        <!-- DATHOST -->
+        <v-card v-if="tab === 8" flat class="pa-4">
+          <p>{{ $t("Dathost.Info") }}</p>
+          <v-switch
+            v-model="settings['dathost.enabled']"
+            true-value="true"
+            false-value="false"
+            :label="$t('Dathost.Enable')"
+          />
+          <v-text-field
+            v-model="settings['dathost.email']"
+            :label="$t('Dathost.Email')"
+            autocomplete="off"
+          />
+          <v-text-field
+            v-model="settings['dathost.password']"
+            :label="$t('Dathost.Password')"
+            autocomplete="new-password"
+            :type="showTokens ? 'text' : 'password'"
+            :append-icon="showTokens ? 'mdi-eye-off' : 'mdi-eye'"
+            @click:append="showTokens = !showTokens"
+          />
+          <v-text-field
+            v-model="settings['dathost.gslt_token']"
+            :label="$t('Dathost.Gslt')"
+            :hint="$t('Dathost.GsltHint')"
+            persistent-hint
+            class="mb-3"
+            autocomplete="off"
+            :type="showTokens ? 'text' : 'password'"
+            :append-icon="showTokens ? 'mdi-eye-off' : 'mdi-eye'"
+            @click:append="showTokens = !showTokens"
+          />
+          <v-combobox
+            v-model="settings['dathost.location']"
+            :items="dathostLocations"
+            :label="$t('Dathost.Location')"
+          />
+          <v-text-field
+            v-model="settings['dathost.shutdownDelay']"
+            :label="$t('Dathost.Delay')"
+            :hint="$t('Dathost.DelayHint')"
+            persistent-hint
+            type="number"
+          />
+        </v-card>
+
+        <v-card-actions v-if="tab !== 6 && tab !== 7" class="pa-4">
           <v-spacer />
           <v-btn color="primary" :loading="saving" @click="saveSettings">
             <v-icon left>mdi-content-save</v-icon>
@@ -312,11 +358,55 @@
 </template>
 
 <script>
+import ConnectionsManager from "@/components/ConnectionsManager";
+
+/** IDs of the DatHost locations. Another one can be typed. */
+const DATHOST_LOCATIONS = [
+  "prague",
+  "copenhagen",
+  "helsinki",
+  "strasbourg",
+  "dusseldorf",
+  "dublin",
+  "milan",
+  "amsterdam",
+  "oslo",
+  "warsaw",
+  "bucharest",
+  "barcelona",
+  "stockholm",
+  "bristol",
+  "beauharnois",
+  "new_york_city",
+  "los_angeles",
+  "miami",
+  "chicago",
+  "portland",
+  "dallas",
+  "atlanta",
+  "denver",
+  "sydney",
+  "hong_kong",
+  "mumbai",
+  "tokyo",
+  "auckland",
+  "singapore",
+  "seoul",
+  "buenos_aires",
+  "sao_paulo",
+  "santiago",
+  "johannesburg",
+  "istanbul",
+  "dubai",
+];
+
 export default {
   name: "AdminSettings",
+  components: { ConnectionsManager },
   data() {
     return {
       tab: 0,
+      dathostLocations: DATHOST_LOCATIONS,
       user: { id: null, super_admin: 0 },
       loadingUser: true,
       settings: {},

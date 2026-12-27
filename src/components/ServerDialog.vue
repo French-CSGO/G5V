@@ -111,6 +111,7 @@
                       :label="$t('ServerCreate.FormPterodactylId')"
                       :hint="$t('ServerCreate.FormPterodactylIdHint')"
                       persistent-hint
+                      readonly
                       clearable
                     />
                   </v-col>
@@ -184,14 +185,14 @@
           <v-list v-else-if="pteroServers.length">
             <v-list-item
               v-for="s in pteroServers"
-              :key="s.identifier"
+              :key="`${s.panel_id}:${s.identifier}`"
               @click="selectPterodactylServer(s)"
               link
             >
               <v-list-item-content>
                 <v-list-item-title>{{ s.name }}</v-list-item-title>
                 <v-list-item-subtitle>
-                  {{ s.identifier }}
+                  {{ s.panel_name }} · {{ s.identifier }}
                   <v-chip
                     x-small
                     :color="s.status === 'running' ? 'green' : 'grey'"
@@ -204,7 +205,11 @@
               </v-list-item-content>
               <v-list-item-action>
                 <v-icon
-                  v-if="serverInfo.pterodactyl_id === s.identifier"
+                  v-if="
+                    serverInfo.pterodactyl_id === s.identifier &&
+                    (serverInfo.pterodactyl_panel_id || s.panel_id) ===
+                      s.panel_id
+                  "
                   color="primary"
                   >mdi-check-circle</v-icon
                 >
@@ -279,7 +284,9 @@ export default {
       this.pteroDialog = true;
     },
     selectPterodactylServer(server) {
-      this.serverInfo.pterodactyl_id = server.identifier;
+      // A new server does not have these fields yet.
+      this.$set(this.serverInfo, "pterodactyl_id", server.identifier);
+      this.$set(this.serverInfo, "pterodactyl_panel_id", server.panel_id);
       this.pteroDialog = false;
     },
     async saveServer() {
@@ -300,6 +307,7 @@ export default {
             flag: this.serverInfo.flag,
             gotv_port: this.serverInfo.gotv_port,
             pterodactyl_id: this.serverInfo.pterodactyl_id || null,
+            pterodactyl_panel_id: this.serverInfo.pterodactyl_panel_id || null,
           },
         ];
         if (this.serverInfo.id == null)

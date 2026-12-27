@@ -69,6 +69,10 @@
               <v-icon left>mdi-sync</v-icon>
               {{ $t("Navbar.SeasonTeamSync") }}
             </v-btn>
+            <SeasonDiscordDialog
+              v-if="seasonData.id > 0 && IsAnyAdmin(user)"
+              :season-id="Number(seasonData.id)"
+            />
           </v-card-title>
         </v-col>
 
@@ -225,12 +229,14 @@
 </template>
 
 <script>
+import SeasonDiscordDialog from "@/components/SeasonDiscordDialog";
 // @ is an alias to /src
 import MatchesTable from "@/components/MatchesTableNoLimits";
 export default {
   name: "Season",
   components: {
     MatchesTable,
+    SeasonDiscordDialog,
   },
   data() {
     return {

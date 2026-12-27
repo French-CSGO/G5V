@@ -3,11 +3,22 @@
 ## [Unreleased]
 
 ### Features
+- **TeamSpeak** : serveurs réglés dans les paramètres (onglet TeamSpeak), et salon de chaque équipe dans son formulaire (admins)
+- **Pterodactyl** : plusieurs panels dans les paramètres ; le panel de chaque serveur est indiqué dans les listes
+- **DatHost** : bouton pour louer un serveur à la création d'un match (admins), réglé dans les paramètres
+- **Discord** : salons propres à une saison, avec un bouton de test (page de la saison, admins)
+- **Thème** : clair, sombre ou comme l'appareil, enregistré avec le compte (page du profil)
+- **Langue** : traduction russe ; textes japonais manquants ajoutés
+- **Match terminé** : bouton de suppression complète (super admins), avec les statistiques, le veto, les démos et les backups
+- **Toornament** : bouton pour délier un match, dont la rencontre peut ensuite être recréée
+- **Changement de serveur** : le dernier backup est proposé par défaut, et le match peut aussi être chargé depuis le début
+- **Utilisateurs** : création et suppression d'un utilisateur par un super admin
 - **Pauses** : type de pause, équipe et chrono sur la page du match et dans les listes, avec les pauses tactiques utilisées par chaque équipe (MatchZy 0.9.4)
 - **Veto** : choix de qui décide de l'ordre du veto en jeu (pierre-feuille-ciseaux par défaut, équipe 1 ou équipe 2), à la création du match et dans les réglages de saison (MatchZy 0.9.4)
 - **Listes** : filtre « En direct » et recherche sur les matchs ; recherche sur les saisons, les serveurs et les classements
 
 ### Fixes
+- **Serveurs** : textes manquants du choix du serveur Pterodactyl ; délier un serveur de son panel est de nouveau enregistré
 - **Serveurs** : si le serveur choisi vient d'être pris par un autre match, un message clair s'affiche, la liste des serveurs est rechargée et l'utilisateur revient au choix du serveur (création de match, Challonge, Toornament, changement de serveur)
 - **Challonge** : la création en lot affiche la raison de chaque match non créé
 

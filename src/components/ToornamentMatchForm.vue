@@ -75,6 +75,10 @@
                     {{ item.display_name }} {{ item.flag }}
                   </template>
                 </v-select>
+                <DathostRentButton
+                  v-if="show"
+                  @server-ready="useDathostServer"
+                />
               </v-col>
 
               <!-- Format editable -->
@@ -186,7 +190,10 @@
 </template>
 
 <script>
+import DathostRentButton from "./DathostRentButton";
+
 export default {
+  components: { DathostRentButton },
   name: "ToornamentMatchForm",
   props: {
     value: Boolean,
@@ -245,6 +252,11 @@ export default {
     },
   },
   methods: {
+    async useDathostServer(id) {
+      const servers = await this.GetAllAvailableServers();
+      if (Array.isArray(servers)) this.refreshedServers = servers;
+      this.selectedServer = id;
+    },
     reset() {
       this.step = 1;
       this.isLoading = false;

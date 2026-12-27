@@ -365,12 +365,8 @@
                 <v-col cols="12">
                   <v-select
                     v-model="selectedBackup"
-                    :items="formattedBackups"
-                    item-text="text"
-                    item-value="value"
-                    :rules="[(v) => !!v || $t('misc.Required')]"
-                    :label="$t('MatchAdmin.Backup')"
-                    required
+                    :items="serverChangeBackups"
+                    :label="$t('MatchAdmin.BackupToRestore')"
                     ref="currentBackup"
                   />
                 </v-col>
@@ -469,6 +465,13 @@ export default {
         return { text: b, value: b };
       });
     },
+    // The newest first, then the choice of loading the match from the start.
+    serverChangeBackups() {
+      return [
+        ...this.formattedBackups.slice().reverse(),
+        { text: this.$t("MatchAdmin.ServerChangeNoBackup"), value: "" },
+      ];
+    },
     items() {
       return [
         {
@@ -540,27 +543,7 @@ export default {
         },
         {
           title: this.$t("MatchAdmin.ChangeServer"),
-          apiCall: async () => {
-            try {
-              let res = await this.GetAllAvailableServers();
-              if (Array.isArray(res)) {
-                res.sort((a, b) => {
-                  return (
-                    a.user_id - this.user.id ||
-                    b.public_server - a.public_server
-                  );
-                });
-                this.servers = res;
-                res = await this.GetRemoteBackups(this.matchInfo.id);
-                if (res.response) this.backups = res.response;
-              } else {
-                this.response = res.message;
-                this.responseSheet = true;
-              }
-            } finally {
-              this.serverChangeDialog = true;
-            }
-          },
+          apiCall: () => this.openServerChange(),
         },
       ];
     },
@@ -641,32 +624,30 @@ export default {
         },
         {
           title: this.$t("MatchAdmin.ChangeServer"),
-          apiCall: async () => {
-            try {
-              let res = await this.GetAllAvailableServers();
-              if (Array.isArray(res)) {
-                res.sort((a, b) => {
-                  return (
-                    a.user_id - this.user.id ||
-                    b.public_server - a.public_server
-                  );
-                });
-                this.servers = res;
-                res = await this.GetRemoteBackups(this.matchInfo.id);
-                if (res.response) this.backups = res.response;
-              } else {
-                this.response = res.message;
-                this.responseSheet = true;
-              }
-            } finally {
-              this.serverChangeDialog = true;
-            }
-          },
+          apiCall: () => this.openServerChange(),
         },
       ];
     },
   },
   methods: {
+    async openServerChange() {
+      this.isLoading = true;
+      const servers = await this.GetAllAvailableServers();
+      if (!Array.isArray(servers)) {
+        this.isLoading = false;
+        this.response = servers?.message || servers;
+        this.responseSheet = true;
+        return;
+      }
+      this.servers = servers.sort(
+        (a, b) => a.user_id - this.user.id || b.public_server - a.public_server,
+      );
+      const res = await this.GetRemoteBackups(this.matchInfo.id);
+      this.backups = Array.isArray(res?.response) ? res.response : [];
+      this.selectedBackup = this.serverChangeBackups[0].value;
+      this.isLoading = false;
+      this.serverChangeDialog = true;
+    },
     async cancelCurrentMatch() {
       this.isLoading = true;
       let matchRes = await this.CancelMatch(this.matchInfo.id);
@@ -809,7 +790,7 @@ export default {
           const servers = await this.GetAllAvailableServers();
           this.servers = Array.isArray(servers) ? servers : [];
           this.serverChangeDialog = true;
-        } else this.response = serverRes.message;
+        } else this.response = serverRes?.message || this.$t("misc.Error");
         this.isLoading = false;
         this.responseSheet = true;
       }

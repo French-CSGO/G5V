@@ -18,6 +18,28 @@ export default {
       localStorage.setItem("language", lang);
       this.$i18n.locale = lang;
     },
+    /** Calls the API without throwing.
+     * @returns {{ok, status, data, message, code}} "message" and "code" say what went wrong. */
+    async CallPanelApi(method, path, body) {
+      const url = `${process.env?.VUE_APP_G5V_API_URL || "/api"}${path}`;
+      try {
+        const res = await this.axiosCall.request({ method, url, data: body });
+        return { ok: true, status: res.status, data: res.data };
+      } catch (error) {
+        const data = error.response?.data;
+        return {
+          ok: false,
+          status: error.response?.status,
+          data,
+          message: data?.message || error.message,
+          code: data?.code,
+        };
+      }
+    },
+    /** Pterodactyl panels, TeamSpeak servers and DatHost. */
+    async CallIntegration(method, path, body) {
+      return this.CallPanelApi(method, `/integrations${path}`, body);
+    },
     // BEGIN USER CALLS
     async IsLoggedIn() {
       const res = await this.axiosCall.get(
@@ -547,6 +569,55 @@ export default {
         message = error.response.data;
       }
       return message;
+    },
+    // The calls below return the error message, or null when they succeed.
+    async DeleteFinishedMatch(matchid) {
+      try {
+        await this.axiosCall.delete(
+          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/matches/`,
+          {
+            data: [{ match_id: matchid }],
+          },
+        );
+        return null;
+      } catch (error) {
+        return error.response?.data?.message || this.$t("misc.Error");
+      }
+    },
+    async UnlinkMatchFromToornament(matchid) {
+      try {
+        await this.axiosCall.post(
+          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/matches/${matchid}/toornament/unlink`,
+        );
+        return null;
+      } catch (error) {
+        return error.response?.data?.message || this.$t("misc.Error");
+      }
+    },
+    // Returns { id }, or { error, code }.
+    async CreatePanelUser(newUser) {
+      try {
+        const res = await this.axiosCall.post(
+          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/users/new`,
+          newUser,
+        );
+        return res.data;
+      } catch (error) {
+        return {
+          error: error.response?.data?.message || this.$t("misc.Error"),
+          code: error.response?.data?.code,
+        };
+      }
+    },
+    async DeletePanelUser(userid) {
+      try {
+        await this.axiosCall.delete(
+          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/users/${userid}`,
+        );
+        return null;
+      } catch (error) {
+        return error.response?.data?.message || this.$t("misc.Error");
+      }
     },
     async DeleteMyCancelledMatches() {
       let res;
@@ -1535,7 +1606,7 @@ export default {
         );
         message = res.data;
       } catch (error) {
-        message = error.response.data;
+        message = error.response?.data;
       }
       return message;
     },

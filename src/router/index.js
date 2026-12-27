@@ -143,6 +143,12 @@ const routes = [
       import(/* webpackChunkName: "Season" */ "../views/Season.vue"),
   },
   {
+    path: "/season/:id/teamspeak",
+    name: "SeasonTeamSpeak",
+    component: () =>
+      import(/* webpackChunkName: "Season" */ "../views/SeasonTeamSpeak.vue"),
+  },
+  {
     path: "/season/:id/toornament/schedule",
     name: "SeasonToornamentSchedule",
     component: () =>

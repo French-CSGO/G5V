@@ -829,6 +829,33 @@
       "ImportedHint": "A season already uses this tournament: importing it again creates another one.",
       "Link": "Or the ID or URL of a tournament",
       "LinkHint": "For a tournament that is not in the list."
+    },
+    "SeasonTeamSpeak": {
+      "Title": "TeamSpeak channels",
+      "Info": "The channel belongs to the team: it is also used in its other seasons.",
+      "Team": "Team",
+      "NoServer": "No TeamSpeak server yet: a super admin adds them in the settings.",
+      "NoTeams": "No team in this season yet.",
+      "CommonServer": "TeamSpeak server",
+      "FillServer": "Set for the teams without a server",
+      "MatchNames": "Match by name",
+      "Matched": "Channels found: {count}. Check them, then save.",
+      "ChooseChannel": "Choose a channel.",
+      "TakenFrom": "Taken from {team}, which is not in this season.",
+      "Saved": "TeamSpeak channels saved."
+    },
+    "ChallongeKeys": {
+      "Info": "When the key in use reaches its limit, the request is sent again with the next key, and the used up key is deleted. Each key needs access to your tournaments.",
+      "Empty": "No Challonge key yet.",
+      "NoSpare": "No spare key: Challonge will stop once the limit of this one is reached.",
+      "InUse": "In use",
+      "Spare": "Spare",
+      "Requests": "Requests sent: {count}",
+      "Add": "Add keys",
+      "AddHint": "One per line. They are in the developer settings of Challonge.",
+      "Added": "New keys: {count}",
+      "DeleteTitle": "Delete the key {key}?",
+      "Reset": "Reset"
     }
   },
   "fr": {
@@ -1661,6 +1688,33 @@
       "ImportedHint": "Une saison utilise déjà ce tournoi : l'importer à nouveau en crée une autre.",
       "Link": "Ou l'ID ou l'URL d'un tournoi",
       "LinkHint": "Pour un tournoi absent de la liste."
+    },
+    "SeasonTeamSpeak": {
+      "Title": "Salons TeamSpeak",
+      "Info": "Le salon est lié à l'équipe : il sert aussi dans ses autres saisons.",
+      "Team": "Équipe",
+      "NoServer": "Aucun serveur TeamSpeak : un super admin les ajoute dans les paramètres.",
+      "NoTeams": "Aucune équipe dans cette saison pour l'instant.",
+      "CommonServer": "Serveur TeamSpeak",
+      "FillServer": "Mettre aux équipes sans serveur",
+      "MatchNames": "Associer par nom",
+      "Matched": "Salons trouvés : {count}. Vérifiez-les, puis enregistrez.",
+      "ChooseChannel": "Choisissez un salon.",
+      "TakenFrom": "Repris à {team}, qui n'est pas dans cette saison.",
+      "Saved": "Salons TeamSpeak enregistrés."
+    },
+    "ChallongeKeys": {
+      "Info": "Quand la clé en cours atteint sa limite, la requête est relancée avec la suivante et la clé épuisée est supprimée. Chaque clé doit avoir accès à vos tournois.",
+      "Empty": "Aucune clé Challonge pour l'instant.",
+      "NoSpare": "Aucune clé de réserve : Challonge s'arrêtera dès que la limite de celle-ci sera atteinte.",
+      "InUse": "En cours",
+      "Spare": "Réserve",
+      "Requests": "Requêtes envoyées : {count}",
+      "Add": "Ajouter des clés",
+      "AddHint": "Une par ligne. Elles se trouvent dans les paramètres développeur de Challonge.",
+      "Added": "Nouvelles clés : {count}",
+      "DeleteTitle": "Supprimer la clé {key} ?",
+      "Reset": "Remettre à zéro"
     }
   },
   "jp": {
@@ -2493,6 +2547,33 @@
       "ImportedHint": "このトーナメントのシーズンは既に存在します。再度インポートすると別のシーズンが作成されます。",
       "Link": "またはトーナメントのIDかURL",
       "LinkHint": "一覧にないトーナメントの場合。"
+    },
+    "SeasonTeamSpeak": {
+      "Title": "TeamSpeakチャンネル",
+      "Info": "チャンネルはチームに紐づき、他のシーズンでも使用されます。",
+      "Team": "チーム",
+      "NoServer": "TeamSpeakサーバーがありません。スーパー管理者が設定で追加します。",
+      "NoTeams": "このシーズンにはまだチームがありません。",
+      "CommonServer": "TeamSpeakサーバー",
+      "FillServer": "サーバー未設定のチームに適用",
+      "MatchNames": "名前で割り当て",
+      "Matched": "見つかったチャンネル: {count}。確認してから保存してください。",
+      "ChooseChannel": "チャンネルを選択してください。",
+      "TakenFrom": "このシーズン外の{team}から移動します。",
+      "Saved": "TeamSpeakチャンネルを保存しました。"
+    },
+    "ChallongeKeys": {
+      "Info": "使用中のキーが上限に達すると、次のキーでリクエストを再送し、上限に達したキーは削除されます。各キーには大会へのアクセス権が必要です。",
+      "Empty": "Challongeキーがありません。",
+      "NoSpare": "予備のキーがありません。上限に達するとChallongeとの連携が止まります。",
+      "InUse": "使用中",
+      "Spare": "予備",
+      "Requests": "送信したリクエスト: {count}",
+      "Add": "キーを追加",
+      "AddHint": "1行に1つ。Challongeの開発者設定で確認できます。",
+      "Added": "新しいキー: {count}",
+      "DeleteTitle": "キー{key}を削除しますか？",
+      "Reset": "リセット"
     }
   },
   "ru": {
@@ -3325,6 +3406,33 @@
       "ImportedHint": "Сезон с этим турниром уже есть: повторный импорт создаст ещё один.",
       "Link": "Или ID либо URL турнира",
       "LinkHint": "Для турнира, которого нет в списке."
+    },
+    "SeasonTeamSpeak": {
+      "Title": "Каналы TeamSpeak",
+      "Info": "Канал привязан к команде: он используется и в других её сезонах.",
+      "Team": "Команда",
+      "NoServer": "Серверов TeamSpeak пока нет: их добавляет супер-админ в настройках.",
+      "NoTeams": "В этом сезоне пока нет команд.",
+      "CommonServer": "Сервер TeamSpeak",
+      "FillServer": "Задать командам без сервера",
+      "MatchNames": "Сопоставить по имени",
+      "Matched": "Найдено каналов: {count}. Проверьте их и сохраните.",
+      "ChooseChannel": "Выберите канал.",
+      "TakenFrom": "Будет забран у {team}, не участвующей в этом сезоне.",
+      "Saved": "Каналы TeamSpeak сохранены."
+    },
+    "ChallongeKeys": {
+      "Info": "Когда ключ достигает лимита, запрос повторяется со следующим ключом, а исчерпанный удаляется. Каждому ключу нужен доступ к вашим турнирам.",
+      "Empty": "Ключей Challonge пока нет.",
+      "NoSpare": "Запасных ключей нет: Challonge перестанет работать, когда этот ключ достигнет лимита.",
+      "InUse": "Используется",
+      "Spare": "Запасной",
+      "Requests": "Отправлено запросов: {count}",
+      "Add": "Добавить ключи",
+      "AddHint": "По одному в строке. Они находятся в настройках разработчика Challonge.",
+      "Added": "Новых ключей: {count}",
+      "DeleteTitle": "Удалить ключ {key}?",
+      "Reset": "Сбросить"
     }
   }
 }

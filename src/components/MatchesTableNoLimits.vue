@@ -7,6 +7,7 @@
     :headers="headers"
     :items="matches"
     :sort-by="['id']"
+    :search="search"
     sort-desc
     ref="MatchesTable"
   >
@@ -48,6 +49,16 @@
         {{ item.team2_string }}
       </div>
     </template>
+    <template v-slot:item.match_status="{ item }">
+      {{ item.match_status }}
+      <div v-if="livePauses[item.id]">
+        <PauseBadge
+          :pause="livePauses[item.id]"
+          :team1="item.team1_string"
+          :team2="item.team2_string"
+        />
+      </div>
+    </template>
     <template v-slot:top>
       <div v-if="isMyMatches && isThereCancelledMatches">
         <v-toolbar flat>
@@ -58,13 +69,21 @@
           </v-toolbar-title>
         </v-toolbar>
       </div>
-      <div v-else />
+      <v-toolbar flat>
+        <v-spacer />
+        <TableSearch v-model="search" />
+      </v-toolbar>
     </template>
   </v-data-table>
 </template>
 
 <script>
+import PauseBadge from "./PauseBadge";
+import TableSearch from "./TableSearch";
+import livePauses from "@/utils/livePauses";
 export default {
+  components: { PauseBadge, TableSearch },
+  mixins: [livePauses],
   props: {
     user: Object,
     propMatches: { type: Array, default: null },
@@ -75,6 +94,7 @@ export default {
       isLoading: true,
       deletePending: false,
       isThereCancelledMatches: false,
+      search: "",
     };
   },
   created() {
@@ -86,6 +106,11 @@ export default {
         this.$route.path != "/mymatches" &&
         this.$route.path != "/" &&
         !this.$route.path.toString().includes("season")
+      );
+    },
+    hasLiveMatch() {
+      return this.matches.some(
+        (match) => match.end_time == null && !match.cancelled,
       );
     },
     isMyMatches() {

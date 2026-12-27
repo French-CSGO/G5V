@@ -449,6 +449,19 @@ export default {
       }
       return message;
     },
+    // Pause state of the live matches, keyed by match id (null on error).
+    async GetLivePauses() {
+      try {
+        const res = await this.axiosCall.get(
+          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/matches/live/pauses`,
+        );
+        const pauses = {};
+        res.data.pauses.forEach((pause) => (pauses[pause.match_id] = pause));
+        return pauses;
+      } catch (error) {
+        return null;
+      }
+    },
     async GetAllMatches() {
       let res;
       let message;

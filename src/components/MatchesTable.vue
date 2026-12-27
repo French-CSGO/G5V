@@ -55,6 +55,16 @@
           {{ item.display_name }}
         </div>
       </template>
+      <template v-slot:item.match_status="{ item }">
+        {{ item.match_status }}
+        <div v-if="livePauses[item.id]">
+          <PauseBadge
+            :pause="livePauses[item.id]"
+            :team1="item.team1_string"
+            :team2="item.team2_string"
+          />
+        </div>
+      </template>
       <template v-slot:top>
         <div v-if="isMyMatches && isThereCancelledMatches">
           <v-toolbar flat>
@@ -86,7 +96,22 @@
             </v-toolbar-title>
           </v-toolbar>
         </div>
-        <div v-else />
+        <v-toolbar flat>
+          <v-chip
+            label
+            color="red darken-1"
+            class="mr-4"
+            :outlined="!liveOnly"
+            :text-color="liveOnly ? 'white' : 'red'"
+            :input-value="liveOnly"
+            @click="liveOnly = !liveOnly"
+          >
+            <v-icon small left>mdi-access-point</v-icon>
+            {{ $t("Matches.LiveOnly") }} ({{ liveCount }})
+          </v-chip>
+          <v-spacer />
+          <TableSearch v-model="search" />
+        </v-toolbar>
       </template>
     </v-data-table>
     <v-snackbar v-model="actionSnackbar" timeout="4000">
@@ -96,7 +121,13 @@
 </template>
 
 <script>
+import PauseBadge from "./PauseBadge";
+import TableSearch from "./TableSearch";
+import livePauses from "@/utils/livePauses";
+import { filterBySearch } from "@/utils/tableSearch";
 export default {
+  components: { PauseBadge, TableSearch },
+  mixins: [livePauses],
   props: {
     user: Object,
   },
@@ -112,6 +143,11 @@ export default {
       unpausePending: false,
       actionSnackbar: false,
       actionMessage: "",
+      search: "",
+      searchTimer: null,
+      liveOnly: false,
+      liveCount: 0,
+      updateId: 0,
     };
   },
   computed: {
@@ -142,6 +178,9 @@ export default {
         },
       ];
     },
+    hasLiveMatch() {
+      return this.matches.some((match) => match.is_live);
+    },
     isMyMatches() {
       return this.$route.path == "/mymatches";
     },
@@ -158,8 +197,31 @@ export default {
       },
       deep: true,
     },
+    // The list is paged here: searched again from the first page, once typing stops.
+    search() {
+      clearTimeout(this.searchTimer);
+      this.searchTimer = setTimeout(this.showFirstPage, 300);
+    },
+    liveOnly() {
+      this.showFirstPage();
+    },
+  },
+  beforeDestroy() {
+    clearTimeout(this.searchTimer);
   },
   methods: {
+    showFirstPage() {
+      // Changing the page updates the list (see the options watcher).
+      if (this.options.page > 1) this.options.page = 1;
+      else this.pageUpdate();
+    },
+    isLiveMatch(match) {
+      return (
+        match.end_time == null &&
+        (match.cancelled == 0 || match.cancelled == null) &&
+        match.start_time != null
+      );
+    },
     async pushMatchData(resultArray) {
       this.isLoading = true;
       let matches = [];
@@ -178,11 +240,8 @@ export default {
           team1Score = match.team1_score == undefined ? 0 : match.team1_score;
           team2Score = match.team2_score == undefined ? 0 : match.team2_score;
         }
-        if (
-          match.end_time == null &&
-          (match.cancelled == 0 || match.cancelled == null) &&
-          match.start_time != null
-        ) {
+        match.is_live = this.isLiveMatch(match);
+        if (match.is_live) {
           matchString = `Live, ${team1Score}:${team2Score} - ${match.team1_string} vs ${match.team2_string}`;
           const seriesScorePlayed =
             (match.team1_series_score || 0) + (match.team2_series_score || 0);
@@ -222,12 +281,25 @@ export default {
       return matches;
     },
     async pageUpdate() {
+      const updateId = ++this.updateId;
       let count =
         this.$route.path == "/mymatches"
           ? await this.GetMyMatches()
           : await this.GetAllMatches();
       const { sortBy, sortDesc, page, itemsPerPage } = this.options;
+      if (updateId !== this.updateId) return; // A newer update has started since.
       if (typeof count == "string") count = [];
+      // The status shown can be searched too, so it is set for all the matches before filtering and paging.
+      count = filterBySearch(await this.pushMatchData(count), this.search, [
+        "id",
+        "team1_string",
+        "team2_string",
+        "match_status",
+        "owner",
+      ]);
+      // Shown on the "live only" chip: the live matches among those the search keeps.
+      this.liveCount = count.filter((match) => match.is_live).length;
+      if (this.liveOnly) count = count.filter((match) => match.is_live);
       if (sortBy.length === 1 && sortDesc.length === 1) {
         count = count.sort((a, b) => {
           const sortA = a[sortBy[0]];
@@ -247,7 +319,7 @@ export default {
       if (itemsPerPage > 0) {
         count = count.slice((page - 1) * itemsPerPage, page * itemsPerPage);
       }
-      this.matches = await this.pushMatchData(count);
+      this.matches = count;
       return;
     },
     async deleteCancelled() {
@@ -262,12 +334,7 @@ export default {
     async getLiveMatches() {
       let matches = await this.GetAllMatches();
       if (typeof matches == "string") matches = [];
-      return matches.filter(
-        (match) =>
-          match.end_time == null &&
-          (match.cancelled == 0 || match.cancelled == null) &&
-          match.start_time != null,
-      );
+      return matches.filter(this.isLiveMatch);
     },
     async pauseAllLive() {
       this.pausePending = true;

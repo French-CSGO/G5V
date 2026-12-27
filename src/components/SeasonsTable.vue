@@ -5,6 +5,7 @@
       class="elevation-1"
       :loading="isLoading"
       :loading-text="$t('misc.LoadText')"
+      :search="search"
       :headers="headers"
       :items="seasons"
       :sort-by="['id']"
@@ -15,6 +16,7 @@
         <v-toolbar flat>
           {{ $t("Seasons.Title") }}
           <v-spacer />
+          <TableSearch v-model="search" class="mr-4" />
           <v-btn
             color="primary"
             @click="newDialog = true"
@@ -413,6 +415,23 @@
                     </v-col>
                   </v-radio-group>
                 </v-row>
+                <v-row
+                  class="justify-center"
+                  v-if="
+                    !seasonDefaults.skip_veto &&
+                    !seasonDefaults.veto_before_match
+                  "
+                >
+                  <v-col cols="12" md="8" lg="6">
+                    <v-select
+                      v-model="seasonDefaults.veto_first"
+                      :items="vetoChoiceItems"
+                      :label="$t('CreateMatch.VetoChoice')"
+                      :hint="$t('CreateMatch.VetoChoiceHint')"
+                      persistent-hint
+                    />
+                  </v-col>
+                </v-row>
                 <v-row class="justify-center" v-if="seasonDefaults.skip_veto">
                   <v-col
                     lg="3"
@@ -488,13 +507,16 @@
 </template>
 
 <script>
+import TableSearch from "./TableSearch";
 export default {
+  components: { TableSearch },
   props: {
     user: Object,
   },
   data() {
     return {
       seasons: [],
+      search: "",
       isLoading: true,
       deleteDialog: false,
       response: "",
@@ -519,6 +541,7 @@ export default {
         side_type: "standard",
         map_sides: [],
         wingman: false,
+        veto_first: "random",
         veto_before_match: false,
         veto_timer_enabled: true,
         veto_timer_seconds: 30,
@@ -571,6 +594,7 @@ export default {
             side_type: "standard",
             map_sides: [],
             wingman: false,
+            veto_first: "random",
             veto_before_match: false,
             veto_timer_enabled: true,
             veto_timer_seconds: 30,
@@ -740,6 +764,7 @@ export default {
             side_type: "standard",
             map_sides: [],
             wingman: false,
+            veto_first: "random",
             veto_before_match: false,
             veto_timer_enabled: true,
             veto_timer_seconds: 30,
@@ -769,6 +794,7 @@ export default {
             obj !== "maps_to_win" &&
             obj !== "skip_veto" &&
             obj !== "wingman" &&
+            obj !== "veto_first" &&
             obj !== "map_pool" &&
             obj !== "spectators" &&
             obj !== "side_type" &&
@@ -819,6 +845,13 @@ export default {
     },
   },
   computed: {
+    vetoChoiceItems() {
+      return [
+        { value: "random", text: this.$t("CreateMatch.VetoChoiceRps") },
+        { value: "team1", text: this.$t("CreateMatch.FormTeam1") },
+        { value: "team2", text: this.$t("CreateMatch.FormTeam2") },
+      ];
+    },
     dateRangeText() {
       return this.newSeason.dates.join(" ~ ");
     },

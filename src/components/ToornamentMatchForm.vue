@@ -269,6 +269,7 @@ export default {
         "maps_to_win",
         "wingman",
         "skip_veto",
+        "veto_first",
         "map_pool",
         "side_type",
         "spectators",
@@ -322,7 +323,7 @@ export default {
             : null,
           match_cvars: Object.keys(cvars).length ? cvars : null,
           skip_veto: sc.skip_veto != null ? !!parseInt(sc.skip_veto) : false,
-          veto_first: "team1",
+          veto_first: sc.veto_first || "random",
           side_type: sc.side_type || "standard",
           veto_mappool: sc.map_pool || null,
           map_sides: sc.map_sides

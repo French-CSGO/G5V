@@ -5,6 +5,7 @@
       class="elevation-1"
       :loading="isLoading"
       :loading-text="$t('misc.LoadText')"
+      :search="search"
       :headers="headers"
       :items="players"
       :sort-by="['wins', 'kills']"
@@ -17,6 +18,8 @@
       <template v-slot:top>
         <v-toolbar flat>
           {{ $t("misc.PLeader") }}
+          <v-spacer />
+          <TableSearch v-model="search" />
         </v-toolbar>
       </template>
       <template v-slot:item.name="{ item }">
@@ -44,7 +47,9 @@
 </template>
 
 <script>
+import TableSearch from "./TableSearch";
 export default {
+  components: { TableSearch },
   name: "PlayerLeaderboard",
   props: {
     seasonId: Number,
@@ -54,6 +59,7 @@ export default {
     return {
       players: [],
       isLoading: true,
+      search: "",
     };
   },
   created() {

@@ -237,6 +237,20 @@
             </v-row>
             <v-row
               class="justify-center"
+              v-if="!newMatchData.skip_veto && !newMatchData.veto_before_match"
+            >
+              <v-col cols="12" md="8" lg="6">
+                <v-select
+                  v-model="newMatchData.veto_first"
+                  :items="vetoChoiceItems"
+                  :label="$t('CreateMatch.VetoChoice')"
+                  :hint="$t('CreateMatch.VetoChoiceHint')"
+                  persistent-hint
+                />
+              </v-col>
+            </v-row>
+            <v-row
+              class="justify-center"
               v-if="newMatchData.skip_veto && !newMatchData.veto_before_match"
             >
               <v-col
@@ -431,7 +445,7 @@ export default {
       skip_veto: false,
       map_pool: [],
       cvars: [],
-      veto_first: "team1",
+      veto_first: "random",
       spectators: [],
       side_type: "standard",
       map_sides: [],
@@ -454,6 +468,22 @@ export default {
     MapList: [],
   }),
   computed: {
+    vetoChoiceItems() {
+      const nameOf = (team) => (team?.name ? ` (${team.name})` : "");
+      return [
+        { value: "random", text: this.$t("CreateMatch.VetoChoiceRps") },
+        {
+          value: "team1",
+          text:
+            this.$t("CreateMatch.FormTeam1") + nameOf(this.newMatchData.team1),
+        },
+        {
+          value: "team2",
+          text:
+            this.$t("CreateMatch.FormTeam2") + nameOf(this.newMatchData.team2),
+        },
+      ];
+    },
     currentTitle() {
       switch (this.step) {
         case 1:
@@ -549,6 +579,7 @@ export default {
             seasonCvars.map_sides.length < 1
               ? []
               : seasonCvars.map_sides.trim().split(" ");
+          this.newMatchData.veto_first = seasonCvars.veto_first || "random";
           this.newMatchData.wingman =
             seasonCvars.wingman == null || seasonCvars.wingman == 0
               ? false
@@ -574,6 +605,7 @@ export default {
           delete seasonCvars.maps_to_win;
           delete seasonCvars.wingman;
           delete seasonCvars.skip_veto;
+          delete seasonCvars.veto_first;
           delete seasonCvars.map_pool;
           delete seasonCvars.side_type;
           delete seasonCvars.spectators;

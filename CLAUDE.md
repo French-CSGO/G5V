@@ -64,7 +64,7 @@ src/
 ## Architecture
 
 **Mixin global (`api.vue`)** : `Vue.mixin(api)` dans `main.js` injecte toutes les méthodes dans chaque composant.
-Les composants appellent directement `this.GetTeam(id)`, `this.IsLoggedIn()`, `this.axioCall.get(...)`, etc.
+Les composants appellent directement `this.GetTeam(id)`, `this.IsLoggedIn()`, `this.axiosCall.get(...)`, etc.
 
 **Proxy dev** : `vue.config.js` proxifie `/api` → `http://localhost:3301` (G5API).
 

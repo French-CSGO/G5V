@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Features
+- **Challonge** : plusieurs clés API dans les paramètres ; la suivante prend le relais quand la limite est atteinte, et la clé épuisée est supprimée
+- **TeamSpeak** : page par saison pour choisir le serveur et le salon de toutes les équipes, avec association automatique par nom (admins)
 - **Toornament** : rencontres classées par onglets (à lancer, en cours, terminées), avec le score et le détail de chaque map
 - **Toornament** : import d'une saison en choisissant le tournoi dans une liste (admins), ou avec son URL
 - **TeamSpeak** : serveurs réglés dans les paramètres (onglet TeamSpeak), et salon de chaque équipe dans son formulaire (admins)

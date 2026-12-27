@@ -146,29 +146,7 @@
 
         <!-- CHALLONGE -->
         <v-card v-if="tab === 4" flat class="pa-4">
-          <v-text-field
-            v-model="settings['challonge.apiKey']"
-            label="Challonge API Key (v1)"
-            :type="showTokens ? 'text' : 'password'"
-            :append-icon="showTokens ? 'mdi-eye-off' : 'mdi-eye'"
-            @click:append="showTokens = !showTokens"
-            hint="Clé disponible sur challonge.com/settings/developer"
-            persistent-hint
-          />
-          <v-divider class="my-4" />
-          <div class="d-flex align-center" style="gap: 16px">
-            <v-chip color="orange darken-2" dark large>
-              <v-icon left>mdi-counter</v-icon>
-              {{ settings["challonge.requestCount"] || "0" }} requêtes API
-            </v-chip>
-            <v-btn small outlined color="grey" @click="resetChallongeCounter">
-              <v-icon left small>mdi-refresh</v-icon>Remettre à zéro
-            </v-btn>
-            <span class="caption grey--text"
-              >Compteur persistant — s'incrémente à chaque appel vers l'API
-              Challonge</span
-            >
-          </div>
+          <ChallongeKeysManager />
         </v-card>
 
         <!-- VPS RELAY -->
@@ -358,6 +336,7 @@
 </template>
 
 <script>
+import ChallongeKeysManager from "@/components/ChallongeKeysManager";
 import ConnectionsManager from "@/components/ConnectionsManager";
 
 /** IDs of the DatHost locations. Another one can be typed. */
@@ -402,7 +381,7 @@ const DATHOST_LOCATIONS = [
 
 export default {
   name: "AdminSettings",
-  components: { ConnectionsManager },
+  components: { ChallongeKeysManager, ConnectionsManager },
   data() {
     return {
       tab: 0,
@@ -456,6 +435,9 @@ export default {
           `${process.env?.VUE_APP_G5V_API_URL || "/api"}/settings`,
         );
         this.settings = res.data;
+        // Set apart: the API changes them when the limit of a key is reached.
+        delete this.settings["challonge.apiKey"];
+        delete this.settings["challonge.requestCount"];
         try {
           this.twitchChannels = JSON.parse(
             this.settings["twitch.channels"] || "[]",
@@ -560,18 +542,6 @@ export default {
           err.response?.data?.message || "Erreur lors de la sauvegarde.";
       } finally {
         this.saving = false;
-      }
-    },
-
-    async resetChallongeCounter() {
-      try {
-        await this.axiosCall.put(
-          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/settings`,
-          { "challonge.requestCount": "0" },
-        );
-        this.$set(this.settings, "challonge.requestCount", "0");
-      } catch (err) {
-        this.errorMsg = "Erreur lors de la remise à zéro.";
       }
     },
   },

@@ -69,6 +69,13 @@
               <v-icon left>mdi-sync</v-icon>
               {{ $t("Navbar.SeasonTeamSync") }}
             </v-btn>
+            <v-btn
+              v-if="seasonData.id > 0 && IsAnyAdmin(user)"
+              :to="`/season/${seasonData.id}/teamspeak`"
+            >
+              <v-icon left>mdi-headset</v-icon>
+              {{ $t("SeasonTeamSpeak.Title") }}
+            </v-btn>
             <SeasonDiscordDialog
               v-if="seasonData.id > 0 && IsAnyAdmin(user)"
               :season-id="Number(seasonData.id)"

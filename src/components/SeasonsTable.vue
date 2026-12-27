@@ -31,6 +31,10 @@
           >
             {{ $t("Seasons.ImportSeason") }}
           </v-btn>
+          <ToornamentImportDialog
+            v-if="IsAnyAdmin(user)"
+            @imported="GetSeasons"
+          />
         </v-toolbar>
       </template>
       <template v-slot:item.id="{ item }">
@@ -508,8 +512,9 @@
 
 <script>
 import TableSearch from "./TableSearch";
+import ToornamentImportDialog from "./ToornamentImportDialog";
 export default {
-  components: { TableSearch },
+  components: { TableSearch, ToornamentImportDialog },
   props: {
     user: Object,
   },

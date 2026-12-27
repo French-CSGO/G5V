@@ -16,8 +16,25 @@
           <v-icon left small>mdi-calendar-clock</v-icon>
           {{ $t("Toornament.ScheduleTitle") }}
         </v-btn>
+        <v-btn
+          icon
+          class="mr-2"
+          :loading="loading"
+          :aria-label="$t('Toornament.Refresh')"
+          :title="$t('Toornament.Refresh')"
+          @click="loadMatches"
+        >
+          <v-icon>mdi-refresh</v-icon>
+        </v-btn>
         <v-chip small color="primary">Toornament</v-chip>
       </v-card-title>
+
+      <v-tabs v-model="tab" show-arrows>
+        <v-tab v-for="name in tabs" :key="name" :href="`#${name}`">
+          {{ $t("Toornament.Tab_" + name) }}
+          <v-chip x-small class="ml-2">{{ matchesByTab[name].length }}</v-chip>
+        </v-tab>
+      </v-tabs>
 
       <!-- Filters -->
       <v-card-text>
@@ -29,22 +46,6 @@
               item-text="name"
               item-value="id"
               :label="$t('Toornament.FilterTeam')"
-              clearable
-              dense
-              outlined
-              hide-details
-              @change="loadMatches"
-            />
-          </v-col>
-          <v-col cols="12" sm="3">
-            <v-select
-              v-model="filterStatus"
-              :items="[
-                { text: $t('Toornament.StatusPending'), value: 'pending' },
-                { text: $t('Toornament.StatusRunning'), value: 'running' },
-                { text: $t('Toornament.StatusCompleted'), value: 'completed' },
-              ]"
-              :label="$t('Toornament.FilterStatus')"
               clearable
               dense
               outlined
@@ -81,7 +82,7 @@
               @change="loadMatches"
             />
           </v-col>
-          <v-col cols="12" sm="auto">
+          <v-col v-if="tab === 'launch'" cols="12" sm="auto">
             <v-switch
               v-model="filterCreatable"
               :label="$t('Toornament.FilterCreatable')"
@@ -117,8 +118,34 @@
             dense
             hide-default-footer
             :items-per-page="-1"
+            item-key="id"
+            show-expand
             class="elevation-1"
           >
+            <template
+              v-slot:item.data-table-expand="{ item, expand, isExpanded }"
+            >
+              <v-btn
+                v-if="item.status !== 'pending' || item.g5_live"
+                icon
+                small
+                :aria-label="$t('Toornament.ShowMaps')"
+                :title="$t('Toornament.ShowMaps')"
+                @click="expand(!isExpanded)"
+              >
+                <v-icon small>
+                  {{ isExpanded ? "mdi-chevron-up" : "mdi-chevron-down" }}
+                </v-icon>
+              </v-btn>
+            </template>
+            <template v-slot:expanded-item="{ headers, item }">
+              <td :colspan="headers.length">
+                <ToornamentGames :season-id="seasonId" :match-id="item.id" />
+              </td>
+            </template>
+            <template v-slot:item.score="{ item }">
+              {{ matchScore(item) }}
+            </template>
             <template v-slot:item.team1="{ item }">
               <span :class="{ 'grey--text': !item.opponents[0].participant }">
                 {{ opponentName(item.opponents[0]) }}
@@ -210,9 +237,13 @@
 
 <script>
 import ToornamentMatchForm from "@/components/ToornamentMatchForm";
+import ToornamentGames from "@/components/ToornamentGames";
+const TABS = ["launch", "live", "done", "all"];
+/** Tab of the addresses saved when the page had a filter on the status. */
+const TAB_OF_STATUS = { pending: "launch", running: "live", completed: "done" };
 export default {
   name: "SeasonToornament",
-  components: { ToornamentMatchForm },
+  components: { ToornamentMatchForm, ToornamentGames },
   data() {
     return {
       user: { id: -1, admin: false, super_admin: false },
@@ -225,7 +256,8 @@ export default {
       seasonTeams: [],
       loading: false,
       filterTeam: null,
-      filterStatus: null,
+      tabs: TABS,
+      tab: "launch",
       filterStage: null,
       filterGroup: null,
       filterCreatable: false,
@@ -247,9 +279,24 @@ export default {
       if (!this.filterStage) return [];
       return this.groups.filter((g) => g.stage_id === this.filterStage);
     },
+    /** Our match counts before the status of Toornament, which is only sent
+     * with the first score. */
+    matchesByTab() {
+      const lists = { launch: [], live: [], done: [], all: this.matches };
+      for (const match of this.matches) {
+        if (match.g5_live) lists.live.push(match);
+        else if (match.status === "completed") lists.done.push(match);
+        else if (match.g5_match_id) lists.done.push(match);
+        else if (match.status === "running") lists.live.push(match);
+        else if (match.opponents.every((opp) => opp.participant)) {
+          lists.launch.push(match);
+        }
+      }
+      return lists;
+    },
     filteredMatches() {
-      let list = this.matches;
-      if (this.filterCreatable) {
+      let list = this.matchesByTab[this.tab] || this.matches;
+      if (this.tab === "launch" && this.filterCreatable) {
         list = list.filter(
           (m) =>
             !m.g5_match_id &&
@@ -302,6 +349,13 @@ export default {
           sortable: false,
         },
         {
+          text: this.$t("Toornament.ColScore"),
+          value: "score",
+          sortable: false,
+          align: "center",
+          width: "90px",
+        },
+        {
           text: this.$t("Toornament.ColTeam2"),
           value: "team2",
           sortable: false,
@@ -324,6 +378,7 @@ export default {
           align: "end",
           width: "200px",
         },
+        { text: "", value: "data-table-expand", width: "48px" },
       ];
     },
   },
@@ -331,7 +386,7 @@ export default {
     filterTeam() {
       this.pushQuery();
     },
-    filterStatus() {
+    tab() {
       this.pushQuery();
     },
     filterStage() {
@@ -364,7 +419,8 @@ export default {
     // Restore filters from URL query params
     const q = this.$route.query;
     if (q.team) this.filterTeam = parseInt(q.team);
-    if (q.status) this.filterStatus = q.status;
+    if (TABS.includes(q.tab)) this.tab = q.tab;
+    else if (TAB_OF_STATUS[q.status]) this.tab = TAB_OF_STATUS[q.status];
     if (q.stage) this.filterStage = q.stage;
     if (q.group) this.filterGroup = q.group;
     if (q.creatable === "1") this.filterCreatable = true;
@@ -374,7 +430,7 @@ export default {
     pushQuery() {
       const query = {};
       if (this.filterTeam) query.team = String(this.filterTeam);
-      if (this.filterStatus) query.status = this.filterStatus;
+      if (this.tab !== "launch") query.tab = this.tab;
       if (this.filterStage) query.stage = this.filterStage;
       if (this.filterGroup) query.group = this.filterGroup;
       if (this.filterCreatable) query.creatable = "1";
@@ -384,7 +440,6 @@ export default {
       this.loading = true;
       this.matches = await this.GetToornamentMatches(this.seasonId, {
         team_id: this.filterTeam || undefined,
-        status: this.filterStatus || undefined,
         stage_id: this.filterStage || undefined,
         group_id: this.filterGroup || undefined,
       });
@@ -422,6 +477,11 @@ export default {
         return "BO" + fmt.options.nb_match_sets;
       }
       return fmt.type;
+    },
+    matchScore(match) {
+      if (match.status === "pending") return "—";
+      const [first, second] = match.opponents;
+      return `${first?.score ?? 0} - ${second?.score ?? 0}`;
     },
     opponentName(opp) {
       return opp.participant

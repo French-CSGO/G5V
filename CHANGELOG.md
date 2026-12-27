@@ -3,6 +3,10 @@
 ## [Unreleased]
 
 ### Features
+- **Match terminé** : bouton de suppression complète (super admins), avec les statistiques, le veto, les démos et les backups
+- **Toornament** : bouton pour délier un match, dont la rencontre peut ensuite être recréée
+- **Changement de serveur** : le dernier backup est proposé par défaut, et le match peut aussi être chargé depuis le début
+- **Utilisateurs** : création et suppression d'un utilisateur par un super admin
 - **Pauses** : type de pause, équipe et chrono sur la page du match et dans les listes, avec les pauses tactiques utilisées par chaque équipe (MatchZy 0.9.4)
 - **Veto** : choix de qui décide de l'ordre du veto en jeu (pierre-feuille-ciseaux par défaut, équipe 1 ou équipe 2), à la création du match et dans les réglages de saison (MatchZy 0.9.4)
 - **Listes** : filtre « En direct » et recherche sur les matchs ; recherche sur les saisons, les serveurs et les classements

@@ -13,6 +13,13 @@
       </v-alert>
 
       <template v-if="!loadingUser && isSuperAdmin">
+        <v-card-actions class="px-4">
+          <v-spacer />
+          <v-btn color="primary" @click="openCreate">
+            <v-icon left>mdi-account-plus</v-icon>
+            {{ $t("PanelUsers.Create") }}
+          </v-btn>
+        </v-card-actions>
         <v-card-text>
           <v-text-field
             v-model="search"
@@ -60,6 +67,16 @@
               title="Modifier les droits"
             >
               <v-icon>mdi-pencil</v-icon>
+            </v-btn>
+            <v-btn
+              v-if="item.id != user.id"
+              icon
+              small
+              color="error"
+              :title="$t('misc.Delete')"
+              @click="openDelete(item)"
+            >
+              <v-icon>mdi-delete</v-icon>
             </v-btn>
           </template>
         </v-data-table>
@@ -112,6 +129,108 @@
           </v-card>
         </v-dialog>
 
+        <v-dialog v-model="createDialog" max-width="500">
+          <v-card>
+            <v-card-title>{{ $t("PanelUsers.Create") }}</v-card-title>
+            <v-card-text>
+              <v-form ref="createForm" @submit.prevent="submitNewUser">
+                <v-text-field
+                  v-model="newUser.steam_id"
+                  :label="$t('PanelUsers.SteamId')"
+                  :rules="[(v) => !!v || $t('misc.Required')]"
+                />
+                <v-text-field
+                  v-model="newUser.name"
+                  :label="$t('PanelUsers.Name')"
+                  :hint="$t('PanelUsers.NameHint')"
+                  persistent-hint
+                  maxlength="40"
+                />
+                <v-switch
+                  v-model="newUser.admin"
+                  :true-value="1"
+                  :false-value="0"
+                  label="Admin"
+                  color="orange"
+                  hide-details
+                />
+                <v-switch
+                  v-model="newUser.super_admin"
+                  :true-value="1"
+                  :false-value="0"
+                  label="Super Admin"
+                  color="primary"
+                  hide-details
+                />
+                <v-switch
+                  v-model="newUser.cast"
+                  :true-value="1"
+                  :false-value="0"
+                  label="Cast / Observer"
+                  color="teal"
+                />
+                <v-text-field
+                  v-model="newUser.username"
+                  :label="$t('PanelUsers.Username')"
+                  :hint="$t('PanelUsers.LoginHint')"
+                  persistent-hint
+                  autocomplete="off"
+                />
+                <v-text-field
+                  v-model="newUser.password"
+                  :label="$t('PanelUsers.Password')"
+                  type="password"
+                  autocomplete="new-password"
+                />
+              </v-form>
+              <v-alert v-if="createError" type="error" dense>
+                {{ createError }}
+              </v-alert>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer />
+              <v-btn text @click="createDialog = false">
+                {{ $t("misc.Cancel") }}
+              </v-btn>
+              <v-btn
+                color="primary"
+                :loading="createSaving"
+                @click="submitNewUser"
+              >
+                {{ $t("misc.Create") }}
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+
+        <v-dialog v-model="deleteDialog" max-width="500">
+          <v-card v-if="userToDelete">
+            <v-card-title>
+              {{ $t("PanelUsers.DeleteTitle", { name: userToDelete.name }) }}
+            </v-card-title>
+            <v-card-text>
+              {{ $t("PanelUsers.DeleteText") }}
+              <v-alert v-if="deleteError" type="error" dense class="mt-3">
+                {{ deleteError }}
+              </v-alert>
+            </v-card-text>
+            <v-card-actions>
+              <v-spacer />
+              <v-btn text @click="deleteDialog = false">
+                {{ $t("misc.Cancel") }}
+              </v-btn>
+              <v-btn
+                color="error"
+                text
+                :loading="deleteSaving"
+                @click="submitDelete"
+              >
+                {{ $t("misc.Delete") }}
+              </v-btn>
+            </v-card-actions>
+          </v-card>
+        </v-dialog>
+
         <v-alert v-if="successMsg" type="success" class="ma-4">{{
           successMsg
         }}</v-alert>
@@ -143,6 +262,14 @@ export default {
       editSaving: false,
       editError: "",
       successMsg: "",
+      createDialog: false,
+      createSaving: false,
+      createError: "",
+      newUser: {},
+      deleteDialog: false,
+      deleteSaving: false,
+      deleteError: "",
+      userToDelete: null,
     };
   },
   computed: {
@@ -178,6 +305,55 @@ export default {
     clearSearch() {
       this.search = "";
       this.loadUsers();
+    },
+    openCreate() {
+      this.newUser = {
+        steam_id: "",
+        name: "",
+        admin: 0,
+        super_admin: 0,
+        cast: 0,
+        username: "",
+        password: "",
+      };
+      this.createError = "";
+      this.successMsg = "";
+      this.createDialog = true;
+      this.$nextTick(() => this.$refs.createForm?.resetValidation());
+    },
+    async submitNewUser() {
+      if (!this.$refs.createForm.validate()) return;
+      this.createSaving = true;
+      const res = await this.CreatePanelUser(this.newUser);
+      this.createSaving = false;
+      if (res.error) {
+        const key = `PanelUsers.${res.code}`;
+        this.createError = res.code && this.$te(key) ? this.$t(key) : res.error;
+        return;
+      }
+      this.createDialog = false;
+      this.successMsg = this.$t("PanelUsers.Created", {
+        name: this.newUser.name || this.newUser.steam_id,
+      });
+      await this.loadUsers(this.search);
+    },
+    openDelete(item) {
+      this.userToDelete = item;
+      this.deleteError = "";
+      this.successMsg = "";
+      this.deleteDialog = true;
+    },
+    async submitDelete() {
+      this.deleteSaving = true;
+      this.deleteError =
+        (await this.DeletePanelUser(this.userToDelete.id)) || "";
+      this.deleteSaving = false;
+      if (this.deleteError) return;
+      this.deleteDialog = false;
+      this.successMsg = this.$t("PanelUsers.Deleted", {
+        name: this.userToDelete.name,
+      });
+      await this.loadUsers(this.search);
     },
     openEdit(item) {
       this.editUser = {

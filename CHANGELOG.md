@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Features
+- **Cast** : colonne Pause dans les matchs en cours, mise à jour aussitôt : type, équipe, chrono et pauses tactiques utilisées ; la ligne d'un match en pause est colorée
 - **Équipes** : choix « Equipe publique » retiré, toutes les équipes le sont
 - **Discord** : salon des vetos séparé de celui des matchs lancés dans les salons d'une saison
 - **Discord** : salon des prochains matchs à lancer dans les salons d'une saison

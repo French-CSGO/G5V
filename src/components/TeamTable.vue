@@ -114,7 +114,7 @@
           inset
           vertical
         />
-        <div v-if="IsAnyAdmin(user) || user.id == teamInfo.owner_id">
+        <div v-if="user.super_admin || user.id == teamInfo.owner_id">
           <v-icon :disabled="isDisabled" @click="deleteMember(null)">
             mdi-delete
           </v-icon>
@@ -160,6 +160,9 @@
               <span class="headline">{{ formTitle }}</span>
             </v-card-title>
             <v-card-text>
+              <v-alert v-if="saveError" type="error" dense text>
+                {{ saveError }}
+              </v-alert>
               <v-container>
                 <v-form ref="teamForm">
                   <v-row>
@@ -195,12 +198,6 @@
                       ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6" md="4">
-                      <v-switch
-                        v-model="teamInfo.public"
-                        :label="$t('TeamCreate.FormPublicTeam') + '?'"
-                      ></v-switch>
-                    </v-col>
-                    <v-col cols="12" sm="6" md="4">
                       <v-file-input
                         :label="$t('TeamCreate.TeamLogo')"
                         accept="image/svg+xml, image/png"
@@ -229,7 +226,12 @@
               <v-btn color="blue darken-1" text @click="close">
                 {{ $t("misc.Cancel") }}
               </v-btn>
-              <v-btn color="blue darken-1" text @click="saveTeamInfo">
+              <v-btn
+                color="blue darken-1"
+                text
+                :loading="isSaving"
+                @click="saveTeamInfo"
+              >
                 {{ $t("misc.Save") }}
               </v-btn>
             </v-card-actions>
@@ -267,6 +269,9 @@
               <span class="headline">{{ formIndTitle }}</span>
             </v-card-title>
             <v-card-text>
+              <v-alert v-if="saveError" type="error" dense text>
+                {{ saveError }}
+              </v-alert>
               <v-container>
                 <v-form ref="authForm">
                   <v-row>
@@ -311,7 +316,12 @@
               <v-btn color="blue darken-1" text @click="authClose">
                 {{ $t("misc.Cancel") }}
               </v-btn>
-              <v-btn color="blue darken-1" text @click="saveTeamAuth">
+              <v-btn
+                color="blue darken-1"
+                text
+                :loading="isSaving"
+                @click="saveTeamAuth"
+              >
                 {{ $t("misc.Save") }}
               </v-btn>
             </v-card-actions>
@@ -322,12 +332,20 @@
             <v-card-title class="headline">
               {{ $t("Team.DeleteConfirmation") }}
             </v-card-title>
+            <v-card-text v-if="saveError">
+              <v-alert type="error" dense text>{{ saveError }}</v-alert>
+            </v-card-text>
             <v-card-actions>
               <v-spacer></v-spacer>
               <v-btn color="blue darken-1" text @click="closeDelete">
                 {{ $t("misc.Cancel") }}
               </v-btn>
-              <v-btn color="red darken-1" text @click="deleteMemberConfirm">
+              <v-btn
+                color="red darken-1"
+                text
+                :loading="isSaving"
+                @click="deleteMemberConfirm"
+              >
                 {{ $t("misc.OK") }}
               </v-btn>
               <v-spacer></v-spacer>
@@ -341,6 +359,13 @@
 
 <script>
 import TeamSpeakChannelFields from "./TeamSpeakChannelFields";
+
+const emptyPlayer = () => ({
+  steam: null,
+  name: "",
+  captain: false,
+  coach: false,
+});
 
 const dataURItoBlob = (dataURI) => {
   const bytes =
@@ -401,7 +426,9 @@ export default {
     return {
       teamAuth: [],
       steamIdList: [],
-      newAuth: {},
+      newAuth: emptyPlayer(),
+      saveError: "",
+      isSaving: false,
       removeAuth: {},
       removeIndex: -1,
       teamInfo: {
@@ -409,7 +436,6 @@ export default {
         flag: "",
         logo: "",
         tag: "",
-        public: false,
         owner: "",
         owner_id: -1,
         id: -1,
@@ -467,6 +493,7 @@ export default {
   },
   watch: {
     dialog(val) {
+      this.saveError = "";
       if (!val && !this.newTeam) {
         // Only reload on close.
         this.GetTeamInfo();
@@ -475,31 +502,27 @@ export default {
       return val || this.close();
     },
     authDialog(val) {
+      this.saveError = "";
       if (!val) this.GetTeamInfo();
       return val || this.close();
     },
     deleteDialog(val) {
+      this.saveError = "";
       return val || this.close();
     },
-    newAuth: {
-      handler(val) {
-        if (val) {
-          for (let key in this.teamAuth) {
-            if (this.teamAuth[key].steamid == val.steam) {
-              this.newAuth.name = this.teamAuth[key].username;
-              this.newAuth.captain = this.teamAuth[key].captain;
-              this.newAuth.coach = this.teamAuth[key].coach;
-              this.editInfo = true;
-              break;
-            }
-            this.editInfo = false;
-            this.newAuth.name = "";
-            this.newAuth.captain = false;
-            this.newAuth.coach = false;
-          }
-        }
-      },
-      deep: true,
+    // Only when the Steam ID changes: what was typed in the other fields is kept.
+    "newAuth.steam"(steam) {
+      const player = this.teamAuth.find((item) => item.steamid == steam);
+      if (player) {
+        this.newAuth.name = player.username;
+        this.newAuth.captain = player.captain;
+        this.newAuth.coach = player.coach;
+      } else if (this.editInfo) {
+        this.newAuth.name = "";
+        this.newAuth.captain = false;
+        this.newAuth.coach = false;
+      }
+      this.editInfo = player != null;
     },
     editInfo(val) {
       if (val) this.formIndTitle = this.$t("Team.EditPlayer");
@@ -521,7 +544,6 @@ export default {
         flag: "",
         logo: "",
         tag: this.$t("Team.NewTag"),
-        public: 0,
         owner: this.user.name,
         owner_id: this.user.id,
       };
@@ -543,7 +565,6 @@ export default {
           flag: res.flag == null ? null : res.flag.toUpperCase(),
           logo: res.logo,
           tag: res.tag,
-          public: res.public_team,
           owner: userData.name,
           owner_id: userData.id,
         };
@@ -579,14 +600,27 @@ export default {
       }
       return;
     },
+    /** Sends a change of the team. When it is refused, says why and returns null. */
+    async sendChange(send) {
+      this.saveError = "";
+      this.isSaving = true;
+      const res = await send();
+      this.isSaving = false;
+      if (res.ok) return res;
+      if (res.status === 403) this.saveError = this.$t("Team.SaveDenied");
+      else if (res.status === 400)
+        this.saveError = this.$t("Team.SteamNotFound");
+      else this.saveError = this.$t("Team.SaveError", [res.message]);
+      return null;
+    },
     close() {
-      this.newAuth = {};
+      this.newAuth = emptyPlayer();
       this.editInfo = false;
       this.dialog = false;
     },
     authClose() {
       this.authDialog = false;
-      this.newAuth = {};
+      this.newAuth = emptyPlayer();
       this.editInfo = false;
     },
     async saveTeamInfo() {
@@ -600,11 +634,11 @@ export default {
               name: this.teamInfo.name,
               flag: this.teamInfo.flag,
               tag: this.teamInfo.tag,
-              public_team: this.teamInfo.public === true ? 1 : 0,
               logo_file: this.logoFile,
             },
           ];
-          await this.UpdateTeamInfo(updatedTeam);
+          if (!(await this.sendChange(() => this.UpdateTeamInfo(updatedTeam))))
+            return;
         } else {
           let newTeam = [
             {
@@ -612,12 +646,12 @@ export default {
               flag: this.teamInfo.flag,
               logo: null,
               tag: this.teamInfo.tag,
-              public_team: this.teamInfo.public === true ? 1 : 0,
               logo_file: this.logoFile,
             },
           ];
-          let newTeamId = await this.InsertTeamInfo(newTeam);
-          this.$router.push({ name: `Team`, params: { id: newTeamId.id } });
+          const res = await this.sendChange(() => this.InsertTeamInfo(newTeam));
+          if (!res) return;
+          this.$router.push({ name: `Team`, params: { id: res.data.id } });
         }
         this.dialog = false;
       }
@@ -637,10 +671,11 @@ export default {
             auth_name: newTeamMember,
           },
         ];
-        await this.UpdateTeamInfo(updatedTeam);
+        if (!(await this.sendChange(() => this.UpdateTeamInfo(updatedTeam))))
+          return;
         // Reset state to force a reload on the table.
         this.teamAuth = [];
-        this.newAuth = {};
+        this.newAuth = emptyPlayer();
         this.editInfo = false;
         this.isLoading = true;
         this.authDialog = false;
@@ -660,9 +695,10 @@ export default {
           steam_id: this.removeAuth.steamid,
         },
       ];
-      await this.DeleteFromTeam(memberData);
-      this.teamAuth.splice(this.removeIndex, 1);
+      if (!(await this.sendChange(() => this.DeleteFromTeam(memberData))))
+        return;
       if (this.removeIndex == -1) this.teamDeleted = true;
+      else this.teamAuth.splice(this.removeIndex, 1);
       this.closeDelete();
     },
     closeDelete() {

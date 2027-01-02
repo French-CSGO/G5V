@@ -354,7 +354,10 @@
       "Captain": "Team Captain?",
       "WhatIsCaptain": "The first captain to appear on this list will be able to cast vetoes in game. If no captain is selected, the first user on the team list is considered captain.",
       "CharacterLimit": "Team {0} must be less than {1} characters.",
-      "Coach": "Coach"
+      "Coach": "Coach",
+      "SaveDenied": "You are not allowed to change this team. Nothing was saved.",
+      "SteamNotFound": "Steam account not found: check the identifier. Nothing was saved.",
+      "SaveError": "The change could not be saved: {0}"
     },
     "Teams": {
       "YourTeams": "Your teams",
@@ -394,7 +397,6 @@
       "FormLogoName": "Logo Name",
       "FormCountryFlag": "Country Flag",
       "FormPlayer": "Player",
-      "FormPublicTeam": "Public Team",
       "MessageRegisterSuccess": "Successfully registered team.",
       "MessageeEditSuccess": "Successfully edited team.",
       "TeamLogo": "Logo",
@@ -813,7 +815,8 @@
       "Title": "Discord channels",
       "Info": "In addition to the channels of the settings. For each one, a channel ID (the bot must be able to write there) or the URL of a webhook.",
       "Disabled": "Discord is turned off in the settings: nothing is sent.",
-      "announce": "Matches started and vetoes",
+      "announce": "Matches started",
+      "veto": "Vetoes",
       "schedule": "Next matches to start (Toornament or Challonge season)",
       "live": "Live scores (one message kept up to date)",
       "results": "Results and demos",
@@ -1214,7 +1217,10 @@
       "Captain": "Capitaine de l'équipe ?",
       "WhatIsCaptain": "Le premier capitaine à figurer sur cette liste pourra opposer son veto en jeu. Si aucun capitaine n'est sélectionné, le premier utilisateur de la liste d'équipe est considéré comme capitaine.",
       "CharacterLimit": "Equipe {0} doit être inférieur à {1} caractères.",
-      "Coach": "Coach"
+      "Coach": "Coach",
+      "SaveDenied": "Vous n'avez pas le droit de modifier cette équipe. Rien n'a été enregistré.",
+      "SteamNotFound": "Compte Steam introuvable : vérifiez l'identifiant. Rien n'a été enregistré.",
+      "SaveError": "La modification n'a pas pu être enregistrée : {0}"
     },
     "Teams": {
       "YourTeams": "Vos équipes",
@@ -1254,7 +1260,6 @@
       "FormLogoName": "Nom du logo",
       "FormCountryFlag": "Drapeau du pays",
       "FormPlayer": "Joueur",
-      "FormPublicTeam": "Equipe publique",
       "MessageRegisterSuccess": "Equipe inscrite avec succcès.",
       "MessageeEditSuccess": "Equipe modifiée avec succcès",
       "TeamLogo": "Logo",
@@ -1673,7 +1678,8 @@
       "Title": "Salons Discord",
       "Info": "En plus des salons des paramètres. Pour chacun, l'ID d'un salon (le bot doit pouvoir y écrire) ou l'URL d'un webhook.",
       "Disabled": "Discord est désactivé dans les paramètres : rien n'est envoyé.",
-      "announce": "Matchs lancés et vetos",
+      "announce": "Matchs lancés",
+      "veto": "Vetos",
       "schedule": "Prochains matchs à lancer (saison Toornament ou Challonge)",
       "live": "Scores en direct (un message mis à jour)",
       "results": "Résultats et démos",
@@ -2074,7 +2080,10 @@
       "Captain": "チームキャプテン？",
       "WhatIsCaptain": "このリストに最初に現れたキャプテンは、ゲーム内で拒否権を行使することができます。キャプテンが選択されていない場合、チームリストの最初のユーザーがキャプテンとみなされます。",
       "CharacterLimit": "チーム{0}は{1}のキャラ以下でなければなりません。",
-      "Coach": "コーチ"
+      "Coach": "コーチ",
+      "SaveDenied": "このチームを変更する権限がありません。保存されていません。",
+      "SteamNotFound": "Steamアカウントが見つかりません。IDを確認してください。保存されていません。",
+      "SaveError": "変更を保存できませんでした: {0}"
     },
     "Teams": {
       "YourTeams": "あなたのチーム",
@@ -2114,7 +2123,6 @@
       "FormLogoName": "ロゴ名",
       "FormCountryFlag": "国旗",
       "FormPlayer": "プレイヤー",
-      "FormPublicTeam": "チームを公開する",
       "MessageRegisterSuccess": "チームの登録に成功しました！",
       "MessageeEditSuccess": "チームの編集に成功しました！",
       "TeamLogo": "ロゴマーク",
@@ -2533,7 +2541,8 @@
       "Title": "Discordチャンネル",
       "Info": "設定のチャンネルに加えて送信されます。それぞれにチャンネルID（ボットの書き込み権限が必要）またはWebhookのURLを入力してください。",
       "Disabled": "設定でDiscordが無効のため、何も送信されません。",
-      "announce": "試合開始とVeto",
+      "announce": "試合開始",
+      "veto": "Veto",
       "schedule": "次に開始する試合（ToornamentまたはChallongeのシーズン）",
       "live": "ライブスコア（1つのメッセージを更新）",
       "results": "結果とデモ",
@@ -2934,7 +2943,10 @@
       "Captain": "Капитан команды?",
       "WhatIsCaptain": "Первый капитан в этом списке сможет выбирать вето в игре. Если капитан не выбран, первый пользователь в списке команды считается капитаном.",
       "CharacterLimit": "Команда {0} должна быть менее {1} символов.",
-      "Coach": "Тренер"
+      "Coach": "Тренер",
+      "SaveDenied": "У вас нет прав на изменение этой команды. Ничего не сохранено.",
+      "SteamNotFound": "Аккаунт Steam не найден: проверьте идентификатор. Ничего не сохранено.",
+      "SaveError": "Не удалось сохранить изменение: {0}"
     },
     "Teams": {
       "YourTeams": "Ваши команды",
@@ -2974,7 +2986,6 @@
       "FormLogoName": "Название логотипа",
       "FormCountryFlag": "Флаг страны",
       "FormPlayer": "Игрок",
-      "FormPublicTeam": "Публичная команда",
       "MessageRegisterSuccess": "Команда успешно зарегистрирована.",
       "MessageeEditSuccess": "Команда успешно отредактирована.",
       "TeamLogo": "Логотип",
@@ -3393,7 +3404,8 @@
       "Title": "Каналы Discord",
       "Info": "В дополнение к каналам из настроек. Для каждого укажите ID канала (бот должен иметь право писать в нём) или адрес вебхука.",
       "Disabled": "Discord отключён в настройках: ничего не отправляется.",
-      "announce": "Начало матчей и вето",
+      "announce": "Начало матчей",
+      "veto": "Вето",
       "schedule": "Следующие матчи к запуску (сезон Toornament или Challonge)",
       "live": "Счёт в реальном времени (одно обновляемое сообщение)",
       "results": "Результаты и демо",

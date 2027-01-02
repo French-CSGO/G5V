@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Features
+- **Équipes** : choix « Equipe publique » retiré, toutes les équipes le sont
+- **Discord** : salon des vetos séparé de celui des matchs lancés dans les salons d'une saison
 - **Discord** : salon des prochains matchs à lancer dans les salons d'une saison
 - **Challonge** : plusieurs clés API dans les paramètres ; la suivante prend le relais quand la limite est atteinte, et la clé épuisée est supprimée
 - **TeamSpeak** : page par saison pour choisir le serveur et le salon de toutes les équipes, avec association automatique par nom (admins)
@@ -23,6 +25,9 @@
 - **Listes** : filtre « En direct » et recherche sur les matchs ; recherche sur les saisons, les serveurs et les classements
 
 ### Fixes
+- **Équipes** : une modification refusée est affichée, avec la raison, et la fenêtre reste ouverte ; un joueur n'est plus retiré de la liste si sa suppression échoue
+- **Équipes** : le surnom et les options saisis avant l'identifiant Steam ne sont plus effacés
+- **Équipes** : la suppression d'une équipe n'est proposée qu'à son propriétaire et aux super admins
 - **Dépendances** : `axios`, `core-js`, `prettier` et 10 dépendances de construction mises à jour
 - **Serveurs** : textes manquants du choix du serveur Pterodactyl ; délier un serveur de son panel est de nouveau enregistré
 - **Serveurs** : si le serveur choisi vient d'être pris par un autre match, un message clair s'affiche, la liste des serveurs est rechargée et l'utilisateur revient au choix du serveur (création de match, Challonge, Toornament, changement de serveur)

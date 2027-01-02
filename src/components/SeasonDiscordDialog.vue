@@ -57,8 +57,8 @@ export default {
   data() {
     return {
       open: false,
-      kinds: ["announce", "schedule", "live", "results"],
-      channels: { announce: "", schedule: "", live: "", results: "" },
+      kinds: ["announce", "veto", "schedule", "live", "results"],
+      channels: { announce: "", veto: "", schedule: "", live: "", results: "" },
       enabled: true,
       message: "",
       messageType: "success",

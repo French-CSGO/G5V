@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Features
+- **Discord** : salon des vetos séparé de celui des matchs lancés dans les salons d'une saison
 - **Discord** : salon des prochains matchs à lancer dans les salons d'une saison
 - **Challonge** : plusieurs clés API dans les paramètres ; la suivante prend le relais quand la limite est atteinte, et la clé épuisée est supprimée
 - **TeamSpeak** : page par saison pour choisir le serveur et le salon de toutes les équipes, avec association automatique par nom (admins)

@@ -629,7 +629,7 @@
       "SavePartial": "{updated} updated, {failed} failed."
     },
     "Footer": {
-      "company": "Phlex Plexico",
+      "company": "Iwhite",
       "metrics": "Metrics",
       "powered": "Powered by Steam"
     },
@@ -1492,7 +1492,7 @@
       "SavePartial": "{updated} mis à jour, {failed} échoué(s)."
     },
     "Footer": {
-      "company": "Phlex Plexico",
+      "company": "Iwhite",
       "metrics": "Metrics",
       "powered": "Powered by Steam"
     },
@@ -2355,7 +2355,7 @@
       "SavePartial": "{updated}件更新、{failed}件失敗。"
     },
     "Footer": {
-      "company": "Phlex Plexico",
+      "company": "Iwhite",
       "metrics": "メトリック",
       "powered": "Powered by Steam"
     },
@@ -3218,7 +3218,7 @@
       "SavePartial": "Обновлено: {updated}, с ошибкой: {failed}."
     },
     "Footer": {
-      "company": "Phlex Plexico",
+      "company": "Iwhite",
       "metrics": "Метрики",
       "powered": "Работает на Steam"
     },

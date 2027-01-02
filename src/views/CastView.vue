@@ -44,6 +44,7 @@
                   <th>Équipe 1</th>
                   <th class="text-center">Série</th>
                   <th>Équipe 2</th>
+                  <th class="text-center">Pause</th>
                   <th v-for="n in 3" :key="'ah' + n" class="text-center">
                     Map {{ n }}
                   </th>
@@ -52,7 +53,11 @@
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="match in activeMatches" :key="match.id">
+                <tr
+                  v-for="match in activeMatches"
+                  :key="match.id"
+                  :class="{ 'match-paused': match.pause && match.pause.paused }"
+                >
                   <td>
                     <router-link
                       :to="'/match/' + match.id"
@@ -72,6 +77,14 @@
                     >
                   </td>
                   <td class="font-weight-medium">{{ match.team2_string }}</td>
+                  <td class="text-center pause-cell">
+                    <PauseBadge
+                      v-if="match.pause"
+                      :pause="match.pause"
+                      :team1="match.team1_string"
+                      :team2="match.team2_string"
+                    />
+                  </td>
                   <td v-for="n in 3" :key="'am' + n" class="text-center">
                     <template v-if="match.maps[n - 1]">
                       <div class="caption font-weight-bold">
@@ -490,8 +503,11 @@
 </template>
 
 <script>
+import PauseBadge from "@/components/PauseBadge";
+
 export default {
   name: "CastView",
+  components: { PauseBadge },
   sse: { cleanup: true },
   data() {
     return {
@@ -538,6 +554,8 @@ export default {
       await this.sseClient.connect();
       this.connected = true;
       this.sseClient.on("castData", (data) => {
+        // Also after the browser reconnected by itself.
+        this.connected = true;
         this.events = data.events || [];
         this.activeMatches = data.activeMatches || [];
         this.finishedMatches = data.finishedMatches || [];
@@ -661,6 +679,23 @@ export default {
 </script>
 
 <style scoped>
+/* The label goes on several lines, to leave room for the buttons. */
+.pause-cell {
+  min-width: 140px;
+}
+.pause-cell ::v-deep .v-chip {
+  height: auto;
+  min-height: 16px;
+  margin: 1px 0;
+}
+.pause-cell ::v-deep .v-chip__content {
+  display: inline;
+  white-space: normal;
+  line-height: 15px;
+}
+.match-paused {
+  background-color: rgba(255, 152, 0, 0.18);
+}
 .layout-row {
   align-items: flex-start;
 }

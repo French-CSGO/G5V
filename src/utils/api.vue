@@ -312,46 +312,13 @@ export default {
       return message;
     },
     async InsertTeamInfo(teamInfo) {
-      let res;
-      let message;
-      try {
-        res = await this.axiosCall.post(
-          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/teams/`,
-          teamInfo,
-        );
-        message = res.data;
-      } catch (error) {
-        message = error.response.data.message;
-      }
-      return message;
+      return this.CallPanelApi("post", "/teams", teamInfo);
     },
     async UpdateTeamInfo(teamInfo) {
-      let res;
-      let message;
-      try {
-        res = await this.axiosCall.put(
-          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/teams/`,
-          teamInfo,
-        );
-        message = res.data;
-      } catch (error) {
-        message = error.response.data;
-      }
-      return message;
+      return this.CallPanelApi("put", "/teams", teamInfo);
     },
     async DeleteFromTeam(member) {
-      let res;
-      let message;
-      try {
-        res = await this.axiosCall.delete(
-          `${process.env?.VUE_APP_G5V_API_URL || "/api"}/teams/`,
-          { data: member },
-        );
-        message = res.data;
-      } catch (error) {
-        message = error.response.data;
-      }
-      return message;
+      return this.CallPanelApi("delete", "/teams", member);
     },
     async ImportChallongeTeams(tournamentInfo) {
       let res;
